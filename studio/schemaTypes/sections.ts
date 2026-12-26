@@ -87,6 +87,20 @@ export const sectionTypes = [
     fields: [
       defineField({ name: "heading", title: "Heading", type: "string" }),
       defineField({ name: "intro", title: "Introduction", type: "text", rows: 3 }),
+      defineField({
+        name: "featuredOnly",
+        title: "Only highlighted rooms",
+        type: "boolean",
+        description: "Show only rooms with \"Highlight on the home page\" turned on.",
+        initialValue: false,
+      }),
+      defineField({
+        name: "limit",
+        title: "Maximum rooms to show",
+        type: "number",
+        description: "Leave empty to show every matching room.",
+        validation: (Rule) => Rule.integer().positive(),
+      }),
       hiddenField,
     ],
     preview: {

@@ -19,7 +19,7 @@ const pageProjection = `{
 }`;
 
 const roomProjection = `{
-  _id, name, slug, description, priceNgn, sleeps, beds, sizeM2, features, order, hidden,
+  _id, name, slug, description, priceNgn, sleeps, beds, sizeM2, features, order, hidden, featured,
   photos[]{alt, "asset": asset->{url, metadata{dimensions}}}
 }`;
 

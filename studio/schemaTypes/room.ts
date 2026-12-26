@@ -63,6 +63,14 @@ export const room = defineType({
       initialValue: 10,
     }),
     defineField({
+      name: "featured",
+      title: "Highlight on the home page",
+      type: "boolean",
+      description:
+        "Highlighted rooms can appear in the home page room list. Up to three are shown.",
+      initialValue: true,
+    }),
+    defineField({
       name: "hidden",
       title: "Hide from the site",
       type: "boolean",

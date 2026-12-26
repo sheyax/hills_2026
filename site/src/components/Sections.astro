@@ -97,7 +97,11 @@ const bannerImage = (image: SanityImage | undefined) => imageSources(image, "/im
     }
 
     if (section._type === "roomList") {
-      if (rooms.length === 0) return null;
+      const matched = section.featuredOnly
+        ? rooms.filter((room) => room.featured !== false)
+        : rooms;
+      const shown = section.limit && section.limit > 0 ? matched.slice(0, section.limit) : matched;
+      if (shown.length === 0 && !section.heading && !section.intro) return null;
       return (
         <section class="section section--paper">
           <div class="container">
@@ -105,11 +109,13 @@ const bannerImage = (image: SanityImage | undefined) => imageSources(image, "/im
               {section.heading ? <h2>{section.heading}</h2> : null}
               {section.intro ? <p class="lede">{section.intro}</p> : null}
             </div>
-            <ul class="room-grid">
-              {rooms.map((room) => (
-                <li><RoomCard room={room} /></li>
-              ))}
-            </ul>
+            {shown.length > 0 ? (
+              <ul class="room-grid">
+                {shown.map((room) => (
+                  <li><RoomCard room={room} /></li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </section>
       );

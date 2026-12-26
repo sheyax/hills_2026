@@ -42,7 +42,7 @@ export interface PageDoc {
 export type Section =
   | (SectionBase & { _type: "hero"; heading?: string; subheading?: string; image?: SanityImage; cta?: PageLink })
   | (SectionBase & { _type: "textImage"; heading?: string; body?: unknown[]; image?: SanityImage; imagePosition?: string })
-  | (SectionBase & { _type: "roomList"; heading?: string; intro?: string })
+  | (SectionBase & { _type: "roomList"; heading?: string; intro?: string; featuredOnly?: boolean; limit?: number })
   | (SectionBase & { _type: "amenities"; heading?: string; intro?: string })
   | (SectionBase & { _type: "gallery"; heading?: string; images?: SanityImage[] })
   | (SectionBase & { _type: "offer"; heading?: string; body?: unknown[]; image?: SanityImage; priceNgn?: number; cta?: PageLink })
@@ -68,6 +68,7 @@ export interface RoomDoc {
   photos?: SanityImage[];
   order?: number;
   hidden?: boolean;
+  featured?: boolean;
 }
 
 export interface AmenityDoc {

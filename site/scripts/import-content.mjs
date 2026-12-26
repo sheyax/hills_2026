@@ -84,12 +84,13 @@ const documents = [
         body: body(`${F.name} is in ${F.area}, ${F.setting}.`),
       },
       {
-        _key: "home-rooms",
-        _type: "textImage",
+        _key: "home-room-list",
+        _type: "roomList",
         heading: "Rooms",
-        body: body(
-          "Send a message with your dates to ask about room types, capacity and rates.",
-        ),
+        intro:
+          "A few of the rooms at Hillsview. Ask about the rest, availability and your dates when you enquire.",
+        featuredOnly: true,
+        limit: 3,
       },
       {
         _key: "home-contact",
