@@ -1,5 +1,4 @@
 import { defineField, defineType } from "sanity";
-import { sectionTypes } from "./sections";
 
 const fixedIds = ["page-home", "page-contact"];
 const isFixed = (document: { _id?: string } | undefined) =>
@@ -37,7 +36,17 @@ export const page = defineType({
       title: "Page sections",
       type: "array",
       description: "Add sections, hide them, or drag them into a new order.",
-      of: sectionTypes,
+      of: [
+        "hero",
+        "textImage",
+        "roomList",
+        "amenities",
+        "gallery",
+        "offer",
+        "faq",
+        "location",
+        "contact",
+      ].map((type) => ({ type })),
     }),
     defineField({
       name: "showInMenu",

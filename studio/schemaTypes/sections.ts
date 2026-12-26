@@ -1,47 +1,25 @@
 import { defineField, defineType } from "sanity";
-import { bodyField, webAddressRule } from "./shared";
+import {
+  bodyField,
+  hiddenField,
+  imageField,
+  imageListField,
+  webAddressRule,
+} from "./shared";
 
-export const imageField = defineField({
-  name: "image",
-  title: "Photo",
+const ctaField = defineField({
+  name: "cta",
+  title: "Button (optional)",
   type: "object",
   fields: [
+    defineField({ name: "label", title: "Button text", type: "string" }),
     defineField({
-      name: "image",
-      title: "Photo",
-      type: "image",
-      options: { hotspot: true },
-      validation: (Rule) => Rule.required().error("Add the photo file."),
-    }),
-    defineField({
-      name: "alt",
-      title: "Description of the photo",
+      name: "href",
+      title: "Web address",
       type: "string",
-      description: "One short sentence for people who cannot see it.",
-      validation: (Rule) =>
-        Rule.required().min(5).max(160).error("Write a short description of the photo."),
+      validation: webAddressRule,
     }),
   ],
-  preview: {
-    select: { title: "alt", media: "image" },
-    prepare: ({ title, media }) => ({ title: title || "Photo without a description", media }),
-  },
-});
-
-export const imageListField = defineField({
-  name: "images",
-  title: "Photos",
-  type: "array",
-  of: [imageField],
-  description: "Add photos in the order you want them shown. Every photo needs a description.",
-});
-
-export const hiddenField = defineField({
-  name: "hidden",
-  title: "Hide this section",
-  type: "boolean",
-  description: "When hidden, the section disappears from the page with no empty space left behind.",
-  initialValue: false,
 });
 
 export const sectionTypes = [
@@ -63,24 +41,11 @@ export const sectionTypes = [
         description: "One short line under the heading.",
       }),
       imageField,
-      defineField({
-        name: "cta",
-        title: "Button (optional)",
-        type: "object",
-        fields: [
-          defineField({ name: "label", title: "Button text", type: "string" }),
-          defineField({
-            name: "href",
-            title: "Web address",
-            type: "string",
-            validation: webAddressRule,
-          }),
-        ],
-      }),
+      ctaField,
       hiddenField,
     ],
     preview: {
-      select: { title: "heading", media: "image.image" },
+      select: { title: "heading", media: "image" },
       prepare: ({ title, media }) => ({ title: title || "Hero", media }),
     },
   }),
@@ -109,7 +74,7 @@ export const sectionTypes = [
       hiddenField,
     ],
     preview: {
-      select: { title: "heading", media: "image.image" },
+      select: { title: "heading", media: "image" },
       prepare: ({ title, media }) => ({ title: title || "Text and photo", media }),
     },
   }),
@@ -121,12 +86,7 @@ export const sectionTypes = [
     description: "Shows every room that is not hidden. If there are no rooms, the section is omitted.",
     fields: [
       defineField({ name: "heading", title: "Heading", type: "string" }),
-      defineField({
-        name: "intro",
-        title: "Introduction",
-        type: "text",
-        rows: 3,
-      }),
+      defineField({ name: "intro", title: "Introduction", type: "text", rows: 3 }),
       hiddenField,
     ],
     preview: {
@@ -182,24 +142,11 @@ export const sectionTypes = [
         validation: (Rule) =>
           Rule.integer().positive().error("Enter a whole naira amount greater than zero."),
       }),
-      defineField({
-        name: "cta",
-        title: "Button (optional)",
-        type: "object",
-        fields: [
-          defineField({ name: "label", title: "Button text", type: "string" }),
-          defineField({
-            name: "href",
-            title: "Web address",
-            type: "string",
-            validation: webAddressRule,
-          }),
-        ],
-      }),
+      ctaField,
       hiddenField,
     ],
     preview: {
-      select: { title: "heading", media: "image.image" },
+      select: { title: "heading", media: "image" },
       prepare: ({ title, media }) => ({ title: title || "Offer", media }),
     },
   }),
@@ -225,12 +172,7 @@ export const sectionTypes = [
                 type: "string",
                 validation: (Rule) => Rule.required(),
               }),
-              defineField({
-                name: "answer",
-                title: "Answer",
-                type: "text",
-                rows: 3,
-              }),
+              defineField({ name: "answer", title: "Answer", type: "text", rows: 3 }),
             ],
             preview: { select: { title: "question" } },
           },
@@ -264,8 +206,7 @@ export const sectionTypes = [
     name: "contact",
     title: "Contact and enquiries",
     type: "object",
-    description:
-      "Uses the contact channels, check-in times and policies from Contact details.",
+    description: "Uses the contact channels, check-in times and policies from Contact details.",
     fields: [
       defineField({ name: "heading", title: "Heading", type: "string" }),
       bodyField,

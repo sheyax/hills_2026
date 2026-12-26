@@ -79,7 +79,7 @@ export const room = defineType({
     },
   ],
   preview: {
-    select: { title: "name", media: "photos.0.image", price: "priceNgn", hidden: "hidden" },
+    select: { title: "name", media: "photos.0", price: "priceNgn", hidden: "hidden" },
     prepare: ({ title, media, price, hidden }) => ({
       title,
       subtitle: `${price ? `₦${price}` : "Contact us for rates"}${hidden ? " · hidden" : ""}`,

@@ -73,6 +73,29 @@ export const bodyField = defineField({
   ],
 });
 
+const altField = defineField({
+  name: "alt",
+  title: "Description of the photo",
+  type: "string",
+  description:
+    "One short sentence for people who cannot see it, e.g. \"Double room with a balcony\".",
+  validation: (Rule) =>
+    Rule.required().min(5).max(160).error("Write a short description of the photo."),
+});
+
+export const imageField = defineField({
+  name: "image",
+  title: "Photo",
+  type: "image",
+  options: { hotspot: true },
+  fields: [altField],
+  validation: (Rule) => Rule.custom((value: any) =>
+    value && (!value.alt || String(value.alt).trim().length < 5)
+      ? "Write a short description of the photo."
+      : true,
+  ),
+});
+
 export const photoField = defineField({
   name: "photos",
   title: "Photos",
@@ -80,30 +103,31 @@ export const photoField = defineField({
   description: "Add photos in the order you want them shown. Every photo needs a short description.",
   of: [
     {
-      type: "object",
-      name: "photo",
-      fields: [
-        defineField({
-          name: "image",
-          title: "Photo",
-          type: "image",
-          options: { hotspot: true },
-          validation: (Rule) => Rule.required().error("Add the photo file."),
-        }),
-        defineField({
-          name: "alt",
-          title: "Description of the photo",
-          type: "string",
-          description:
-            "One short sentence for people who cannot see it, e.g. \"Double room with a balcony\".",
-          validation: (Rule) =>
-            Rule.required().min(5).max(160).error("Write a short description of the photo."),
-        }),
-      ],
-      preview: {
-        select: { title: "alt", media: "image" },
-        prepare: ({ title, media }) => ({ title: title || "Photo without a description", media }),
-      },
+      type: "image",
+      options: { hotspot: true },
+      fields: [altField],
     },
   ],
+});
+
+export const imageListField = defineField({
+  name: "images",
+  title: "Photos",
+  type: "array",
+  description: "Add photos in the order you want them shown. Every photo needs a description.",
+  of: [
+    {
+      type: "image",
+      options: { hotspot: true },
+      fields: [altField],
+    },
+  ],
+});
+
+export const hiddenField = defineField({
+  name: "hidden",
+  title: "Hide this section",
+  type: "boolean",
+  description: "When hidden, the section disappears from the page with no empty space left behind.",
+  initialValue: false,
 });
