@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { mkdtemp, rm, writeFile, mkdir } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-const [url, w = "1440", h = "900", out = "docs/site-captures/_viewport.png"] = process.argv.slice(2);
+const [url, w = "1440", h = "900", out = "docs/site-captures/_viewport.png", scrollY = "0"] = process.argv.slice(2);
 const chromePath = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const port = 9338;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -22,6 +22,7 @@ try {
   const loaded = once("Page.loadEventFired");
   await send("Page.navigate", { url });
   await loaded; await sleep(800);
+  if (Number(scrollY) > 0) { await send("Runtime.evaluate", { expression: `window.scrollTo(0, ${Number(scrollY)})` }); await sleep(400); }
   const shot = await send("Page.captureScreenshot", { format: "png" });
   await mkdir(path.dirname(out), { recursive: true });
   await writeFile(out, Buffer.from(shot.data, "base64"));

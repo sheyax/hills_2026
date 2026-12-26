@@ -58,9 +58,9 @@ Side-by-side review of the built site against the Phase 1 captures of the refere
 
 - `npm run build` in `site/`: 35 static pages, no errors; `astro check`: 0 errors/warnings (45 files).
 - Internal link check (`scripts/check-links.mjs`): 35 pages, 0 broken links or assets.
-- Lighthouse mobile (headless Chrome, `--no-proxy-server`), post-fix run: home 99 performance / 100 accessibility; rooms 99 / 100; room detail 99 / 100; day pass 100 / 100; booking 100 / 100. Best practices and SEO 100 on the pages where they were run.
-- Responsive audit (`tools/observe/audit.mjs`, 17 pages × 390/768/1440): no horizontal scrolling; screenshots in `docs/site-captures/`.
-- Functional checks (`tools/observe/interactions.mjs`): book dialog, nav dialog, room filters, booking validation + confirmation, day-pass confirmation, gallery lightbox and dialog focus all pass.
+- Lighthouse mobile (headless Chrome, `--no-proxy-server`), final build: home 100 performance / 100 accessibility / 100 best practices / 100 SEO; rooms 99 / 100 / 100 / 100; room detail 99 / 100 / 100 / 100; day pass 100 / 100 / 100 / 100; booking 100 / 100 / 100 / 100; food menu 100 / 100 / 100 / 100.
+- Responsive audit (`tools/observe/audit.mjs`, 17 pages × 390/768/1440 = 51 checks): 0 pages with horizontal scrolling; screenshots in `docs/site-captures/`.
+- Functional checks (`tools/observe/interactions.mjs`, 8 checks): book dialog, nav dialog, room filters, booking validation + confirmation, room deep-link preselection, day-pass confirmation, gallery lightbox, and dialog focus all pass.
 - Manual keyboard pass: skip link, visible focus ring, dialogs trap focus and close with Esc, form errors are announced via the live status region and focus the first invalid field.
 
 Unverified: real-device testing, screen-reader walkthroughs beyond Lighthouse's automated checks, and real-booking-service integration (none exists).

@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { posts, getPost } from "../../content/posts";
-import { formatDate } from "../../lib/format";
+import { rooms } from "../../content/rooms";
+import { formatDate, formatNaira } from "../../lib/format";
 
 export function getStaticPaths() {
   return posts.map((post) => ({
@@ -18,6 +19,7 @@ if (!post) {
 }
 
 const related = posts.filter((other) => other.slug !== post.slug).slice(0, 2);
+const lowestRate = Math.min(...rooms.map((room) => room.priceNgn));
 ---
 
 <Base title={post.title} description={post.excerpt}>
@@ -59,8 +61,8 @@ const related = posts.filter((other) => other.slug !== post.slug).slice(0, 2);
           <div class="post-cta">
             <h2>Stay the weekend</h2>
             <p class="muted">
-              Rooms from the low hundreds of thousands of naira, breakfast included. Day passes are
-              the easy way to try it first.
+              Rooms from {formatNaira(lowestRate)} a night, breakfast included. Day passes are the
+              easy way to try it first.
             </p>
             <div class="button-row">
               <a class="button" href="/book/overnight/">Check dates</a>
