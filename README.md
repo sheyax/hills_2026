@@ -29,7 +29,8 @@ Requires Node 24 (this machine uses the portable copy in `tools/node24/node`; Ne
    cd studio
    npx sanity login
    npx sanity projects create "Hillsview Apartment" --dataset production --dataset-visibility public --json
-   npx sanity tokens create "Site read/write" --role editor --json
+   npx sanity tokens create "Site editor" --project <projectId> --role=editor --json
+   npx sanity tokens create "Site production" --project <projectId> --role=viewer-published --json
    ```
 
    Copy `.env.example` to `.env` in `studio/` and `site/` and fill in the project id, dataset and tokens. Keep `.env` out of git.
@@ -65,7 +66,7 @@ Requires Node 24 (this machine uses the portable copy in `tools/node24/node`; Ne
 Two Netlify sites from the same repository:
 
 - **Production**: branch `main`, base directory `site`, build `npm run build`. Pages are prerendered; `/api/preview/*` exists but returns 404 here.
-- **Preview**: the same repo with `PREVIEW=true`, `SANITY_READ_TOKEN` (viewer token) and `SANITY_PREVIEW_SECRET` set. All pages render on request and show drafts to a browser holding the preview cookie.
+- **Preview**: the same repo, base directory `site`, build command `npm run build:preview`, environment `PREVIEW=true`, `SANITY_READ_TOKEN` (viewer token) and `SANITY_PREVIEW_SECRET`. The build copies `src` to a generated `.preview-src`, then renders pages on request and shows drafts to a browser holding the preview cookie.
 
 Environment variables on both sites:
 
@@ -76,6 +77,8 @@ SANITY_API_VERSION=2026-01-01
 SANITY_READ_TOKEN        # preview site only (viewer token)
 SANITY_PREVIEW_SECRET    # preview site only; also SANITY_STUDIO_PREVIEW_SECRET in Studio
 PREVIEW=false            # true on the preview site
+
+Build commands: production `npm run build`, preview `npm run build:preview`.
 ```
 
 In `studio/.env`, set:

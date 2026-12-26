@@ -19,3 +19,5 @@ studio/.env
 backups/
 site/.sanity/
 site/.preview-src/
+studio/.sanity/
+studio/dist/
