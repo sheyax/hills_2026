@@ -1,0 +1,52 @@
+---
+import type { AnnouncementDoc } from "../lib/types";
+import { announcementIsActive } from "../lib/content";
+
+interface Props {
+  announcement: AnnouncementDoc | null;
+}
+
+const active = announcementIsActive(Astro.props.announcement)
+  ? Astro.props.announcement
+  : null;
+---
+
+{
+  active && (
+    <div class="announcement" role="region" aria-label="Announcement">
+      <div class="container announcement__inner">
+        <p>{active.text}</p>
+        {active.link?.label && active.link?.href ? (
+          <a href={active.link.href}>{active.link.label}</a>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .announcement {
+    background: var(--ochre);
+    color: var(--ink);
+  }
+
+  .announcement__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    padding-block: 0.5rem;
+    text-align: center;
+    font-size: var(--text-sm);
+  }
+
+  .announcement p {
+    margin: 0;
+  }
+
+  .announcement a {
+    font-weight: 600;
+    color: inherit;
+  }
+</style>

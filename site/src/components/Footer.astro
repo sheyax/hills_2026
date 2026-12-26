@@ -1,36 +1,58 @@
 ---
-import { site } from "../content/site";
+import type { PageDoc, SiteSettings } from "../lib/types";
 
+interface Props {
+  settings: SiteSettings;
+  pages: PageDoc[];
+}
+
+const { settings, pages } = Astro.props;
 const year = new Date().getFullYear();
+const brand = settings.businessName ?? "Hillsview Apartment";
+const pageHref = (page: PageDoc) => `/${page.slug?.current ?? ""}/`;
 ---
 
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <span class="site-footer__name">{site.name}</span>
-        <p class="site-footer__tagline">{site.description}</p>
+        <span class="site-footer__name">{brand}</span>
+        {settings.area ? (
+          <p class="site-footer__tagline">
+            {settings.area}
+            {settings.setting ? `, ${settings.setting}` : ""}
+          </p>
+        ) : null}
+        {settings.address ? <address>{settings.address}</address> : null}
         <ul class="site-footer__social">
-          <li>
-            <a href={site.social.instagram} rel="noopener noreferrer" target="_blank">Instagram</a>
-          </li>
-          <li>
-            <a href={site.social.facebook} rel="noopener noreferrer" target="_blank">Facebook</a>
-          </li>
+          {settings.instagram && (
+            <li><a href={settings.instagram} rel="noopener noreferrer" target="_blank">Instagram</a></li>
+          )}
+          {settings.facebook && (
+            <li><a href={settings.facebook} rel="noopener noreferrer" target="_blank">Facebook</a></li>
+          )}
+          {settings.phone && <li><a href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`}>{settings.phone}</a></li>}
+          {settings.email && <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>}
         </ul>
       </div>
 
       <nav aria-label="Site">
         <h2 class="site-footer__heading">Pages</h2>
         <ul>
-          {site.footer.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          <li><a href="/">Home</a></li>
+          {pages
+            .filter((page) => page.slug?.current)
+            .map((page) => (
+              <li><a href={pageHref(page)}>{page.title ?? "Page"}</a></li>
+            ))}
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
         </ul>
       </nav>
     </div>
 
     <div class="site-footer__bottom">
-      <p>© {year} {site.name}</p>
-      <p><a href="/privacy/">Privacy</a></p>
+      <p>© {year} {brand}</p>
     </div>
   </div>
 </footer>
@@ -55,7 +77,7 @@ const year = new Date().getFullYear();
 
   .site-footer__grid {
     display: grid;
-    grid-template-columns: 1.8fr repeat(1, minmax(0, 1fr));
+    grid-template-columns: 1.8fr minmax(0, 1fr);
     gap: clamp(1.5rem, 4vw, 3rem);
     padding-bottom: var(--space-6);
   }
@@ -71,6 +93,11 @@ const year = new Date().getFullYear();
     color: var(--sage-300);
     margin: 0.35rem 0 var(--space-4);
     max-width: 34rem;
+  }
+
+  .site-footer address {
+    font-style: normal;
+    margin-bottom: var(--space-4);
   }
 
   .site-footer__social {
@@ -101,7 +128,6 @@ const year = new Date().getFullYear();
 
   .site-footer__bottom {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-3);
     border-top: 1px solid rgba(246, 244, 239, 0.16);

@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Sections from "../components/Sections.astro";
+import { getPageBySlug, getPageSlugs, getSiteSettings } from "../lib/content";
+
+
+export const getStaticPaths = async () => {
+      const slugs = await getPageSlugs();
+      return slugs.map((slug) => ({ params: { slug } }));
+    };
+
+const slug = (Astro.params as { slug?: string }).slug ?? "";
+const settings = await getSiteSettings(Astro.request);
+const page = await getPageBySlug(slug, Astro.request);
+
+if (!page) {
+  return new Response(null, { status: 404 });
+}
+---
+
+<Base
+  title={page.title ?? "Page"}
+  description={[page.title, settings.area].filter(Boolean).join(", ")}
+>
+  <Sections sections={page.sections} settings={settings} />
+</Base>

@@ -1,89 +1,124 @@
 # Hillsview Apartment
 
-A small, fact-only website for Hillsview Apartment, an apartment hotel in Katampe, Abuja, by Katampe Hill. Built with Astro 6, strict TypeScript, plain CSS and theory-free content files.
+Website and editor for Hillsview Apartment. The public site is Astro 7 (prerendered pages on Netlify); staff edit content in Sanity Studio; drafts preview on a separate server-rendered URL.
 
-## What this site publishes
+## What staff can edit
 
-Only facts confirmed in `hillsview-info.md` with `Publish = yes`:
+Rooms and prices, contact details, amenities, nearby places, the announcement bar, and pages made of sections (hero, text and photo, room list, amenities, gallery, offer, FAQ, location, contact). Home and Contact are fixed and cannot be deleted. See [STAFF-GUIDE.md](STAFF-GUIDE.md).
 
-- Name: Hillsview Apartment
-- Area: Katampe, Abuja, Nigeria
-- Setting: by Katampe Hill
-- Instagram: <https://www.instagram.com/hillsviewapartment/>
-- Facebook: <https://www.facebook.com/hillsviewapartment/>
+Only facts approved in `hillsview-info.md` are imported at the start. Rooms, amenities, prices, phone and address begin empty or unset until the owner fills them in.
 
-Everything else — rooms, rates, amenities, hours, policies, addresses, phone, email, WhatsApp, map, distances, reviews, history — is unpublished until the owner approves it. Nothing on the site is invented.
-
-The pages are `noindex, nofollow`, and `site/public/robots.txt` disallows the whole site until the facts are approved.
-
-## Run it
-
-Requires Node.js 22.12 or newer (Astro 6). From this directory:
-
-```bash
-cd site
-npm install
-npm run dev        # http://localhost:4321
-npm run build      # static output in site/dist
-npm run preview    # serve the built site
-npm run check      # astro check
-```
-
-## Structure
+## Repo layout
 
 | Path | Purpose |
 | --- | --- |
-| `site/src/content/site.ts` | **The single source of truth**: name, area, setting, social links, navigation, footer |
-| `site/src/components/EnquiryLinks.astro` | Instagram and Facebook enquiry block used on every page |
-| `site/src/pages/index.astro` | Home: identity, location summary, room enquiry, contact |
-| `site/src/pages/rooms/index.astro` | Rooms: enquiry-only; no room types, counts or rates until approved |
-| `site/src/pages/book/overnight.astro` | Overnight enquiry page; no form and no payment |
-| `site/src/pages/location.astro` | Katampe and Katampe Hill only |
-| `site/src/pages/contact.astro` | Instagram and Facebook |
-| `site/src/pages/privacy.astro` | What this website itself does (no forms, no cookies, no analytics) |
-| `site/src/pages/404.astro` | Not found |
-| `site/src/styles/` | Tokens and base styles (layout system kept) |
-| `site/public/images/placeholders/` | Five neutral, non-claiming SVG placeholders |
-| `templates/` | **Unpublished** pages, components, content and assets kept for when facts arrive |
+| `site/` | Astro site: prerendered pages, Sanity data layer, preview endpoints |
+| `studio/` | Sanity Studio: schemas, editor home, validation, delete guards |
+| `templates/` | The earlier static prototype pages, kept out of the build |
+| `scripts/` | Built-site link and fact checks |
+| `.github/workflows/content-backup.yml` | Weekly Sanity export |
+| `docs/teardown.md` | Reference-site research, not a fact source |
 
-## Booking and contact
+## Setup (developer)
 
-There are no forms anywhere in the build. Enquiries go to Instagram and Facebook only, using plain links. When an approved phone, WhatsApp or email arrives, add it to `site/src/content/site.ts` and to the header/footer components.
+Requires Node 24 (this machine uses the portable copy in `tools/node24/node`; Netlify sets `NODE_VERSION=24`).
 
-## Facts still missing (do not publish until approved)
+1. **Create the Sanity project**
 
-- Room types with bed, capacity, size, features and count; nightly rates and what they include
-- Check-in and check-out times, deposit, cancellation, child policy
-- Yes/no on Wi-Fi, power backup, security, pool, gym, meeting/event space
-- Restaurant and bar hours and menu
-- Approved street address, phone, WhatsApp, email, map link
-- Booking and payment method
-- Logo and photos with permission, plus reviews and business history
-- Owner approval of the amenities list and the four nearby distances in `hillsview-info.md`
+   ```bash
+   cd studio
+   npx sanity login
+   npx sanity projects create "Hillsview Apartment" --dataset production --dataset-visibility public --json
+   npx sanity tokens create "Site read/write" --role editor --json
+   ```
 
-## Unpublished templates
+   Copy `.env.example` to `.env` in `studio/` and `site/` and fill in the project id, dataset and tokens. Keep `.env` out of git.
 
-`templates/` keeps the removed work so it can be restored once facts are approved:
+2. **Import the approved starting content**
 
-- `templates/pages/` — rooms (sales version), room detail, day pass, booking forms, experiences, menus, events, offers, gallery, blog, about and house rules
-- `templates/components/` — booking form, dialogs, room cards/browser, menus, facility and social strips
-- `templates/content/` — the invented rooms, facilities, menus, events, offers, experiences, gallery, posts and policies
-- `templates/assets/placeholders/` — the old water-themed placeholders
-- `templates/lib/booking.ts` — the demo submit/validation logic
+   ```bash
+   cd site
+   SANITY_WRITE_TOKEN=... npm run import:content
+   ```
 
-The templates are outside `site/` so they are never built, typed or served. See `templates/README.md` before restoring anything.
+   The script only creates documents that do not exist, and imports only `Publish = yes` facts (name, area, setting, Instagram, Facebook). No rooms, prices, phone, email or address.
+
+3. **Build the site**
+
+   ```bash
+   cd site
+   npm install
+   npm run build
+   ```
+
+4. **Deploy the Studio**
+
+   ```bash
+   cd studio
+   SANITY_STUDIO_HOST=hillsview-apartment npx sanity deploy
+   ```
+
+   Invite staff from the Sanity project members page. Free-plan seats are all administrators.
+
+## Netlify deployment
+
+Two Netlify sites from the same repository:
+
+- **Production**: branch `main`, base directory `site`, build `npm run build`. Pages are prerendered; `/api/preview/*` exists but returns 404 here.
+- **Preview**: the same repo with `PREVIEW=true`, `SANITY_READ_TOKEN` (viewer token) and `SANITY_PREVIEW_SECRET` set. All pages render on request and show drafts to a browser holding the preview cookie.
+
+Environment variables on both sites:
+
+```
+SANITY_PROJECT_ID
+SANITY_DATASET=production
+SANITY_API_VERSION=2026-01-01
+SANITY_READ_TOKEN        # preview site only (viewer token)
+SANITY_PREVIEW_SECRET    # preview site only; also SANITY_STUDIO_PREVIEW_SECRET in Studio
+PREVIEW=false            # true on the preview site
+```
+
+In `studio/.env`, set:
+
+```
+SANITY_STUDIO_PREVIEW_URL=https://<preview-site>.netlify.app
+SANITY_STUDIO_PREVIEW_SECRET=<same secret>
+```
+
+**Publishing**: create a Sanity webhook for published documents to the production Netlify build hook (published changes only; leave drafts out). A failed build leaves the previous deploy live and emails the Netlify admins. Record the measured rebuild time in `STAFF-GUIDE.md` after the first deploy.
+
+**Preview**: the Studio Presentation tool points at the preview site. Drafts are read with a server-side token; the preview cookie is set through `/api/preview/enable` and cleared by `/api/preview/disable`.
+
+## Backups
+
+`.github/workflows/content-backup.yml` exports the dataset every Monday and keeps it as a 90-day GitHub Actions artifact. Secrets: `SANITY_AUTH_TOKEN`, `SANITY_PROJECT_ID`.
+
+Restore (tested against a scratch dataset before trusting it):
+
+```bash
+cd studio
+npx sanity datasets import ../backups/content-YYYY-MM-DD.tar.gz --dataset restore-test
+# inspect restore-test, then delete it
+npx sanity datasets delete restore-test
+```
 
 ## Verification
 
-From the repository root, after `npm run build` in `site/`:
-
 ```bash
-node scripts/check-links.mjs            # internal links and assets in site/dist
-node scripts/check-facts.mjs            # no unapproved claims, no forms, noindex on every page
-cd site && npx astro check              # types
-node tools/observe/audit.mjs http://localhost:4321     # 390/768/1440 overflow + screenshots
+cd site && npm run build && npx astro check
+cd .. && node scripts/check-links.mjs
+node scripts/check-facts.mjs          # no placeholder claims, no forms, every page noindex
+node tools/observe/audit.mjs http://localhost:4321
 node tools/observe/interactions.mjs http://localhost:4321
-node tools/observe/overflow.mjs http://localhost:4321/ 390
 ```
 
-`docs/teardown.md` is the earlier study of the reference site and is not a source of facts about Hillsview.
+`noindex` stays on every page until the owner approves launch. Remove the robots meta in `site/src/layouts/Base.astro` and `site/public/robots.txt` at that point.
+
+## Local preview of drafts
+
+```bash
+cd site
+PREVIEW=true SANITY_READ_TOKEN=<viewer token> SANITY_PREVIEW_SECRET=<secret> npm run dev
+```
+
+Open `http://localhost:4322/api/preview/enable/?secret=<secret>&slug=/` once, then browse. Draft pages show a "Draft preview" badge.

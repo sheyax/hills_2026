@@ -1,0 +1,84 @@
+---
+interface Props {
+  value?: unknown;
+}
+
+const { value } = Astro.props;
+
+type Span = { text?: string; marks?: string[] };
+type Block = {
+  _type?: string;
+  style?: string;
+  listItem?: string;
+  children?: Span[];
+  markDefs?: { _key: string; _type: string; href?: string }[];
+};
+
+const escapeHtml = (text: string): string =>
+  text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+
+const escapeAttribute = (text: string): string => escapeHtml(text).replaceAll("'", "&#39;");
+
+const blocks = (Array.isArray(value) ? value : []).filter(
+  (block): block is Block =>
+    typeof block === "object" &&
+    block !== null &&
+    (block as Block)._type === "block",
+);
+
+const renderSpan = (block: Block, span: Span): string => {
+  let html = escapeHtml(span.text ?? "");
+  for (const mark of span.marks ?? []) {
+    const definition = block.markDefs?.find((item) => item._key === mark);
+    if (definition?._type === "link" && definition.href) {
+      const href = escapeAttribute(definition.href);
+      html = `<a href="${href}" rel="noopener noreferrer">${html}</a>`;
+    } else if (mark === "strong") {
+      html = `<strong>${html}</strong>`;
+    } else if (mark === "em") {
+      html = `<em>${html}</em>`;
+    }
+  }
+  return html;
+};
+
+const renderBlock = (block: Block): string => {
+  const content = (block.children ?? []).map((span) => renderSpan(block, span)).join("");
+  if (block.style === "h2") return `<h2>${content}</h2>`;
+  if (block.style === "h3") return `<h3>${content}</h3>`;
+  if (block.style === "blockquote") return `<blockquote>${content}</blockquote>`;
+  return `<p>${content}</p>`;
+};
+
+const groups: { type: "list" | "block"; style: string; items: Block[] }[] = [];
+for (const block of blocks) {
+  const listType =
+    block.listItem === "number" ? "number" : block.listItem ? "bullet" : undefined;
+  if (listType) {
+    const last = groups.at(-1);
+    if (last?.type === "list" && last.style === listType) last.items.push(block);
+    else groups.push({ type: "list", style: listType, items: [block] });
+  } else {
+    groups.push({ type: "block", style: block.style ?? "normal", items: [block] });
+  }
+}
+
+const html = groups
+  .map((group) => {
+    if (group.type === "list") {
+      const tag = group.style === "number" ? "ol" : "ul";
+      const items = group.items
+        .map((item) => `<li>${(item.children ?? []).map((span) => renderSpan(item, span)).join("")}</li>`)
+        .join("");
+      return `<${tag}>${items}</${tag}>`;
+    }
+    return group.items.map(renderBlock).join("");
+  })
+  .join("");
+---
+
+<div class="prose portable-text"><Fragment set:html={html} /></div>

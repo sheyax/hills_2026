@@ -1,0 +1,94 @@
+---
+import type { RoomDoc } from "../lib/types";
+import { imageSources } from "../lib/image";
+import { priceLabel } from "../lib/price";
+
+interface Props {
+  room: RoomDoc;
+}
+
+const { room } = Astro.props;
+const photo = imageSources(room.photos?.[0]);
+const href = room.slug?.current ? `/rooms/${room.slug.current}/` : undefined;
+---
+
+<article class="card room-card">
+  <div class="card__media">
+    <img
+      src={photo.src}
+      srcset={photo.srcset}
+      sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
+      alt={room.photos?.[0]?.alt ?? ""}
+      width="1200"
+      height="900"
+      loading="lazy"
+    />
+  </div>
+  <div class="card__body">
+    <h3>
+      {href ? <a href={href}>{room.name ?? "Room"}</a> : room.name ?? "Room"}
+    </h3>
+    <ul class="card__meta">
+      {room.sleeps ? <li>Sleeps {room.sleeps}</li> : null}
+      {room.beds ? <li>{room.beds}</li> : null}
+      {room.sizeM2 ? <li>{room.sizeM2} m²</li> : null}
+    </ul>
+    <div class="room-card__footer">
+      <p class="price">{priceLabel(room.priceNgn)}</p>
+      {href ? (
+        <a class="room-card__link" href={href}>
+          View room<span aria-hidden="true"> →</span>
+        </a>
+      ) : null}
+    </div>
+  </div>
+</article>
+
+<style>
+  .room-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .room-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .room-card h3 {
+    margin: 0 0 var(--space-2);
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+  }
+
+  .room-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .room-card__footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+
+  .room-card__link {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--forest-700);
+    white-space: nowrap;
+  }
+
+  .price {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+</style>

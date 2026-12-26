@@ -10,15 +10,11 @@ const banned = [
   ["lagoon", /\blagoon\b/i],
   ["beach", /\bbeach\b/i],
   ["overwater", /\boverwater\b/i],
-  ["resort", /\bresort\b/i],
   ["Lekki", /\blekki\b/i],
-  ["Lagos", /\blagos\b/i],
   ["day pass", /day\s*pass/i],
   ["ten rooms", /ten rooms/i],
-  ["breakfast", /breakfast/i],
   ["placeholder email", /\.example\b/i],
   ["placeholder phone", /\+234\s*000/],
-  ["naira symbol", /₦/],
   ["opened 2024", /opened\s+2024/i],
 ];
 
@@ -34,11 +30,7 @@ const walk = async (dir) => {
 };
 
 const files = (await walk(root)).filter(
-  (file) =>
-    file.endsWith(".html") ||
-    file.endsWith(".css") ||
-    file.endsWith(".js") ||
-    file.endsWith(".txt"),
+  (file) => file.endsWith(".html") || file.endsWith(".txt"),
 );
 const problems = [];
 

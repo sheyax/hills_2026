@@ -1,91 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
-import EnquiryLinks from "../components/EnquiryLinks.astro";
-import { site } from "../content/site";
+import Sections from "../components/Sections.astro";
+import { getPageById, getSiteSettings } from "../lib/content";
+
+
+const settings = await getSiteSettings(Astro.request);
+const contact = await getPageById("page-contact", Astro.request);
+
+const sections =
+  contact?.sections && contact.sections.length > 0
+    ? contact.sections
+    : [{ _type: "contact" as const, heading: "Enquire" }];
 ---
 
 <Base
-  title="Contact"
-  description={`Contact ${site.name} in ${site.area} through Instagram or Facebook.`}
+  title={contact?.title ?? "Contact"}
+  description={`Contact ${settings.businessName ?? "Hillsview Apartment"}${
+    settings.area ? ` in ${settings.area}` : ""
+  }.`}
 >
-  <section class="page-hero">
-    <div class="page-hero__media">
-      <img
-        src="/images/placeholders/contact.svg"
-        alt="Placeholder graphic for Hillsview Apartment"
-        width="1200"
-        height="800"
-      />
-    </div>
-    <div class="container">
-      <p class="eyebrow">Contact</p>
-      <h1>Enquire</h1>
-      <p>Enquiries are handled on Instagram and Facebook.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container contact-layout">
-      <div class="contact-intro">
-        <p class="eyebrow">Message us</p>
-        <h2>Instagram and Facebook</h2>
-        <p class="lede">
-          These are the confirmed contact channels for Hillsview Apartment. Send a message with your
-          dates, the number of guests and any questions.
-        </p>
-        <dl class="contact-facts">
-          <div>
-            <dt>Property</dt>
-            <dd>{site.kind}</dd>
-          </div>
-          <div>
-            <dt>Area</dt>
-            <dd>{site.area}</dd>
-          </div>
-          <div>
-            <dt>Setting</dt>
-            <dd>{site.setting}</dd>
-          </div>
-        </dl>
-      </div>
-
-      <EnquiryLinks heading="Choose a channel" lede="Both channels reach the same team." />
-    </div>
-  </section>
+  <Sections sections={sections} settings={settings} />
 </Base>
-
-<style>
-  .contact-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: start;
-  }
-
-  .contact-facts {
-    margin: var(--space-5) 0 0;
-  }
-
-  .contact-facts > div {
-    padding: 0.7rem 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .contact-facts dt {
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-  }
-
-  .contact-facts dd {
-    margin: 0.15rem 0 0;
-    font-weight: 500;
-  }
-
-  @media (max-width: 860px) {
-    .contact-layout {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>

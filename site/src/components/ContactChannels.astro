@@ -1,0 +1,117 @@
+---
+import type { SiteSettings } from "../lib/types";
+
+interface Props {
+  settings: SiteSettings;
+}
+
+const { settings } = Astro.props;
+
+const whatsappDigits = settings.whatsapp?.replace(/[^\d]/g, "");
+const channels = [
+  whatsappDigits
+    ? {
+        label: "WhatsApp",
+        detail: settings.whatsapp,
+        href: `https://wa.me/${whatsappDigits}`,
+        external: true,
+      }
+    : undefined,
+  settings.phone
+    ? {
+        label: "Phone",
+        detail: settings.phone,
+        href: `tel:${settings.phone.replace(/[^\d+]/g, "")}`,
+        external: false,
+      }
+    : undefined,
+  settings.email
+    ? {
+        label: "Email",
+        detail: settings.email,
+        href: `mailto:${settings.email}`,
+        external: false,
+      }
+    : undefined,
+  settings.instagram
+    ? {
+        label: "Instagram",
+        detail: `@${settings.instagram.replace(/\/$/, "").split("/").pop() ?? "profile"}`,
+        href: settings.instagram,
+        external: true,
+      }
+    : undefined,
+  settings.facebook
+    ? {
+        label: "Facebook",
+        detail: "Open page",
+        href: settings.facebook,
+        external: true,
+      }
+    : undefined,
+].filter((channel) => channel !== undefined);
+---
+
+{
+  channels.length > 0 && (
+    <ul class="channels">
+      {channels.map((channel) => (
+        <li>
+          <a
+            href={channel.href}
+            rel={channel.external ? "noopener noreferrer" : undefined}
+            target={channel.external ? "_blank" : undefined}
+          >
+            <span class="channels__label">{channel.label}</span>
+            <span class="channels__detail">{channel.detail}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .channels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+
+  .channels a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line-strong);
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color 150ms ease,
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .channels a:hover {
+    border-color: var(--forest-700);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+  }
+
+  .channels__label {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .channels__detail {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+</style>

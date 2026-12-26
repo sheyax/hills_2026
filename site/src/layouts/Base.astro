@@ -9,15 +9,25 @@ import "../styles/tokens.css";
 import "../styles/base.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { site } from "../content/site";
+import AnnouncementBar from "../components/AnnouncementBar.astro";
+import { getAnnouncement, getMenuPages, getSiteSettings } from "../lib/content";
+import { isPreview } from "../lib/sanity";
 
 interface Props {
   title: string;
   description?: string;
 }
 
-const { title, description = site.description } = Astro.props;
-const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
+const settings = await getSiteSettings(Astro.request);
+const pages = await getMenuPages(Astro.request);
+const announcement = await getAnnouncement(Astro.request);
+
+const { title, description } = Astro.props;
+const business = settings.businessName ?? "Hillsview Apartment";
+const pageTitle = title === business ? title : `${title} · ${business}`;
+const descriptionText =
+  description ??
+  [business, settings.area, settings.setting].filter(Boolean).join(", ");
 ---
 
 <!doctype html>
@@ -26,18 +36,20 @@ const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={descriptionText} />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#22332b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    {isPreview ? <div class="preview-badge">Draft preview</div> : null}
+    <AnnouncementBar announcement={announcement} />
+    <Header settings={settings} pages={pages} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer settings={settings} pages={pages} />
 
     <script>
       const navDialog = document.getElementById("site-nav") as HTMLDialogElement | null;
@@ -53,5 +65,23 @@ const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
         });
       }
     </script>
+
+    <style>
+      .preview-badge {
+        position: fixed;
+        bottom: 1rem;
+        right: 1rem;
+        z-index: 80;
+        background: var(--clay);
+        color: var(--white);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        pointer-events: none;
+      }
+    </style>
   </body>
 </html>

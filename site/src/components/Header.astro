@@ -1,39 +1,50 @@
 ---
-import { site } from "../content/site";
+import type { PageDoc, SiteSettings } from "../lib/types";
+
+interface Props {
+  settings: SiteSettings;
+  pages: PageDoc[];
+}
+
+const { settings, pages } = Astro.props;
 
 const path = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === "/" ? path === "/" : path.startsWith(href);
+const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const pageHref = (page: PageDoc) => `/${page.slug?.current ?? ""}/`;
+
+const nav = [
+  { label: "Home", href: "/" },
+  ...pages
+    .filter((page) => page.slug?.current)
+    .map((page) => ({ label: page.title ?? "Page", href: pageHref(page) })),
+  { label: "Contact", href: "/contact/" },
+];
+const brand = settings.businessName ?? "Hillsview Apartment";
+const brandFirst = brand.split(" ")[0] ?? brand;
+const brandRest = brand.split(" ").slice(1).join(" ") || "Apartment";
 ---
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <button
-      class="icon-button site-header__menu"
-      type="button"
-      data-open-nav
-      aria-haspopup="dialog"
-    >
+    <button class="icon-button site-header__menu" type="button" data-open-nav aria-haspopup="dialog">
       <span class="icon-button__bars" aria-hidden="true"></span>
       <span class="visually-hidden">Open menu</span>
     </button>
 
-    <a class="brand" href="/" aria-label={`${site.name} home`}>
-      <span class="brand__name">Hillsview</span>
-      <span class="brand__sub">Apartment</span>
+    <a class="brand" href="/" aria-label={`${brand} home`}>
+      <span class="brand__name">{brandFirst}</span>
+      <span class="brand__sub">{brandRest}</span>
     </a>
 
     <nav class="site-nav" aria-label="Primary">
       <ul>
-        {
-          site.nav.map((link) => (
-            <li>
-              <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
+        {nav.map((link) => (
+          <li>
+            <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
 
@@ -45,8 +56,8 @@ const isActive = (href: string) =>
   <div class="nav-dialog__panel">
     <div class="nav-dialog__top">
       <span class="brand brand--light">
-        <span class="brand__name">Hillsview</span>
-        <span class="brand__sub">Apartment</span>
+        <span class="brand__name">{brandFirst}</span>
+        <span class="brand__sub">{brandRest}</span>
       </span>
       <button class="icon-button icon-button--light" type="button" data-close>
         <span class="icon-button__close" aria-hidden="true"></span>
@@ -56,13 +67,9 @@ const isActive = (href: string) =>
 
     <nav aria-label="Site">
       <ul class="nav-dialog__list">
-        {
-          site.nav.map((link) => (
-            <li>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))
-        }
+        {nav.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
       </ul>
     </nav>
 
@@ -71,9 +78,13 @@ const isActive = (href: string) =>
     </div>
 
     <p class="nav-dialog__contact">
-      <a href={site.social.instagram} rel="noopener noreferrer" target="_blank">Instagram</a>
-      <span aria-hidden="true">·</span>
-      <a href={site.social.facebook} rel="noopener noreferrer" target="_blank">Facebook</a>
+      {settings.instagram && (
+        <a href={settings.instagram} rel="noopener noreferrer" target="_blank">Instagram</a>
+      )}
+      {settings.instagram && settings.facebook && <span aria-hidden="true">·</span>}
+      {settings.facebook && (
+        <a href={settings.facebook} rel="noopener noreferrer" target="_blank">Facebook</a>
+      )}
     </p>
   </div>
 </dialog>
@@ -95,6 +106,10 @@ const isActive = (href: string) =>
     min-height: var(--header-h);
   }
 
+  .icon-button.site-header__menu {
+    display: none;
+  }
+
   .brand {
     display: inline-flex;
     align-items: baseline;
@@ -102,6 +117,7 @@ const isActive = (href: string) =>
     color: var(--paper);
     text-decoration: none;
     margin-right: auto;
+    min-width: 0;
   }
 
   .brand__name {
@@ -116,15 +132,19 @@ const isActive = (href: string) =>
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--sage-300);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .site-nav ul {
     display: flex;
     align-items: center;
-    gap: clamp(0.9rem, 2.4vw, 1.75rem);
+    gap: clamp(0.9rem, 2vw, 1.6rem);
     list-style: none;
     margin: 0;
     padding: 0;
+    flex-wrap: wrap;
   }
 
   .site-nav a {
@@ -147,10 +167,6 @@ const isActive = (href: string) =>
     margin-left: var(--space-4);
   }
 
-  .icon-button.site-header__menu {
-    display: none;
-  }
-
   .icon-button {
     display: inline-flex;
     align-items: center;
@@ -162,6 +178,7 @@ const isActive = (href: string) =>
     background: transparent;
     color: inherit;
     cursor: pointer;
+    flex: none;
   }
 
   .icon-button__bars,
@@ -216,7 +233,6 @@ const isActive = (href: string) =>
 
   .icon-button--light {
     border-color: rgba(246, 244, 239, 0.4);
-    color: var(--paper);
   }
 
   .nav-dialog {
@@ -288,7 +304,7 @@ const isActive = (href: string) =>
     color: inherit;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     .site-nav {
       display: none;
     }
@@ -303,6 +319,10 @@ const isActive = (href: string) =>
     .site-header__enquire {
       margin-left: var(--space-2);
       padding-inline: 1rem;
+    }
+
+    .brand__sub {
+      display: none;
     }
   }
 </style>

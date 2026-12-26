@@ -1,12 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
-import EnquiryLinks from "../../components/EnquiryLinks.astro";
-import { site } from "../../content/site";
+import ContactChannels from "../../components/ContactChannels.astro";
+import { getSiteSettings } from "../../lib/content";
+
+
+const settings = await getSiteSettings(Astro.request);
+const business = settings.businessName ?? "Hillsview Apartment";
 ---
 
 <Base
   title="Stay enquiry"
-  description={`Send an enquiry about staying at ${site.name} in ${site.area}.`}
+  description={`Send an enquiry about staying at ${business}${settings.area ? ` in ${settings.area}` : ""}.`}
 >
   <section class="page-hero">
     <div class="page-hero__media">
@@ -21,25 +25,22 @@ import { site } from "../../content/site";
       <p class="eyebrow">Stays</p>
       <h1>Enquire about a stay</h1>
       <p>
-        Send your dates and questions on Instagram or Facebook. This site does not take bookings or
-        payments.
+        Send your dates and questions through any of the contact channels below. This site does not
+        take bookings or payments.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <EnquiryLinks
-        heading="Send your dates"
-        lede="Include your arrival and departure dates, the number of guests and anything you need to know."
-      />
+      <h2>Contact channels</h2>
+      <ContactChannels settings={settings} />
 
       <div class="stay-note">
         <h2>What to include</h2>
         <ul>
           <li>Your dates and how many guests are travelling.</li>
           <li>Any questions about the apartment or the area.</li>
-          <li>A phone number or email where you prefer to be reached.</li>
         </ul>
         <div class="button-row">
           <a class="button button--outline" href="/rooms/">Rooms</a>

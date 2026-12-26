@@ -1,0 +1,231 @@
+---
+import Base from "../../layouts/Base.astro";
+import ContactChannels from "../../components/ContactChannels.astro";
+import PortableText from "../../components/PortableText.astro";
+import { getRoomBySlug, getRoomSlugs, getSiteSettings } from "../../lib/content";
+import { imageDimensions, imageSources } from "../../lib/image";
+import { priceLabel } from "../../lib/price";
+
+
+export const getStaticPaths = async () => {
+      const slugs = await getRoomSlugs();
+      return slugs.map((slug) => ({ params: { slug } }));
+    };
+
+const slug = (Astro.params as { slug?: string }).slug ?? "";
+const [settings, room] = await Promise.all([
+  getSiteSettings(Astro.request),
+  getRoomBySlug(slug, Astro.request, import.meta.env.PREVIEW === "true"),
+]);
+
+if (!room) {
+  return new Response(null, { status: 404 });
+}
+
+const photos = room.photos ?? [];
+const heroPhoto = photos[0];
+const hero = imageSources(heroPhoto, "/images/placeholders/rooms.svg");
+const gallery = photos.slice(1);
+---
+
+<Base
+  title={room.name ?? "Room"}
+  description={[room.name, settings.businessName, settings.area].filter(Boolean).join(", ")}
+>
+  <section class="page-hero room-hero">
+    <div class="page-hero__media">
+      <img
+        src={hero.src}
+        srcset={hero.srcset}
+        sizes="100vw"
+        alt={heroPhoto?.alt ?? ""}
+        {...imageDimensions(heroPhoto)}
+      />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Room</p>
+      <h1>{room.name ?? "Room"}</h1>
+      <p class="room-hero__price">{priceLabel(room.priceNgn)}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container room-detail">
+      <div>
+        {room.description ? <PortableText value={room.description} /> : null}
+      </div>
+      <aside class="room-specs" aria-label="Room details">
+        <dl>
+          {room.sleeps ? (
+            <div><dt>Sleeps</dt><dd>{room.sleeps} guests</dd></div>
+          ) : null}
+          {room.beds ? (
+            <div><dt>Beds</dt><dd>{room.beds}</dd></div>
+          ) : null}
+          {room.sizeM2 ? (
+            <div><dt>Size</dt><dd>{room.sizeM2} m²</dd></div>
+          ) : null}
+          <div>
+            <dt>Rate</dt>
+            <dd>{priceLabel(room.priceNgn)}</dd>
+          </div>
+        </dl>
+        <a class="button room-specs__cta" href="/contact/">Enquire</a>
+      </aside>
+    </div>
+  </section>
+
+  {room.features && room.features.length > 0 ? (
+    <section class="section section--paper">
+      <div class="container">
+        <h2>Features</h2>
+        <ul class="features">
+          {room.features.map((feature) => (
+            <li>{feature}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ) : null}
+
+  {gallery.length > 0 ? (
+    <section class="section">
+      <div class="container">
+        <h2>Photos</h2>
+        <ul class="room-gallery">
+          {gallery.map((photo) => {
+            const source = imageSources(photo);
+            return (
+              <li>
+                <img
+                  src={source.src}
+                  srcset={source.srcset}
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  alt={photo.alt ?? ""}
+                  {...imageDimensions(photo)}
+                  loading="lazy"
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  ) : null}
+
+  <section class="section section--paper">
+    <div class="container">
+      <h2>Enquire about this room</h2>
+      <ContactChannels settings={settings} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .room-hero {
+    min-height: clamp(26rem, 62vh, 40rem);
+  }
+
+  .room-hero__price {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--ochre);
+  }
+
+  .room-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .room-specs {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .room-specs dl > div {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .room-specs dt {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .room-specs dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .room-specs__cta {
+    width: 100%;
+    margin-top: var(--space-4);
+  }
+
+  .features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.6rem 2rem;
+  }
+
+  .features li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+
+  .features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--clay);
+  }
+
+  .room-gallery {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .room-gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (max-width: 960px) {
+    .room-detail {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .room-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .room-gallery {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
