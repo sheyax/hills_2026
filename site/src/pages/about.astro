@@ -1,0 +1,187 @@
+---
+import Base from "../layouts/Base.astro";
+import { facilities } from "../content/facilities";
+---
+
+<Base
+  title="About Hillsview"
+  description="Hillsview Apartment is a small lagoon-side resort in Lekki, Lagos, built around one pool, one kitchen and ten rooms."
+>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img src="/images/placeholders/about-courtyard.svg" alt="Placeholder image: courtyard at Hillsview" width="1600" height="1000" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Our story</p>
+      <h1>A small resort with a long view of the water</h1>
+      <p>
+        Ten rooms, one kitchen and a stretch of lagoon that changes colour four times a day. We built
+        Hillsview for people in Lagos who need a night away more often than they need a flight.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="prose">
+        <div class="rule-label">Why we exist</div>
+        <h2>Close enough to reach after work</h2>
+        <p>
+          Most weekends away from Lagos begin with a flight and end with a week of catching up. We
+          wanted somewhere you could drive to on a Friday evening, sleep well, swim in the morning and
+          be home before Sunday traffic turns.
+        </p>
+        <p>
+          Hillsview is deliberately small. One pool instead of three. One restaurant instead of a
+          buffet hall. Ten rooms, so the staff learn your name and the sunbeds are never a competition.
+        </p>
+        <h2>What we look after</h2>
+        <p>
+          The lagoon is the reason the property exists, so we keep the water side of it quiet: low
+          deck lights at night, no jet skis, no music past eleven. The rest of the resort follows the
+          same rule — enough comfort to be easy, not so much that it gets in the way.
+        </p>
+      </div>
+
+      <aside class="about-facts">
+        <h2>At a glance</h2>
+        <dl>
+          <div><dt>Rooms</dt><dd>10 rooms and suites</dd></div>
+          <div><dt>Opened</dt><dd>2024 (demonstration property)</dd></div>
+          <div><dt>Location</dt><dd>Off Lagoon Road, Lekki, Lagos</dd></div>
+          <div><dt>Pool</dt><dd>25 m lagoon pool and a children's pool</dd></div>
+          <div><dt>Dining</dt><dd>One restaurant, one bar, breakfast included</dd></div>
+        </dl>
+        <a class="button button--outline" href="/contact/">Talk to the front desk</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="about-facilities">
+    <div class="container">
+      <div class="section-head section-head--left">
+        <p class="eyebrow">The grounds</p>
+        <h2 id="about-facilities">What is on site</h2>
+      </div>
+      <ul class="about-facilities">
+        {
+          facilities.map((facility) => (
+            <li>
+              <h3>{facility.name}</h3>
+              <p class="muted">{facility.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="muted">
+        House rules, pool safety and cancellation terms are on the
+        <a href="/about/house-rules/">house rules page</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta-band">
+      <div>
+        <h2>Come and see it</h2>
+        <p class="muted">A day pass is the easiest way to decide whether to come back for a night.</p>
+      </div>
+      <div class="button-row">
+        <a class="button" href="/day-pass/">Day pass</a>
+        <a class="button button--outline" href="/rooms/">Rooms</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .about-facts {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .about-facts h2 {
+    font-size: var(--display-sm);
+  }
+
+  .about-facts dl {
+    margin: 0 0 var(--space-5);
+  }
+
+  .about-facts dl > div {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .about-facts dt {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .about-facts dd {
+    margin: 0.15rem 0 0;
+    font-weight: 500;
+  }
+
+  .about-facilities {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-5);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .about-facilities h3 {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .about-facilities p {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .cta-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: var(--radius-lg);
+    background: var(--sun);
+  }
+
+  .cta-band .muted {
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 960px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-facilities {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about-facilities {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

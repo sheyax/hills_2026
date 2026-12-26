@@ -1,0 +1,86 @@
+---
+import type { Room } from "../content/rooms";
+import { formatNaira } from "../lib/format";
+
+interface Props {
+  room: Room;
+  headingLevel?: "h2" | "h3";
+}
+
+const { room, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="card room-card">
+  <div class="card__media">
+    <img src={room.image} alt={room.imageAlt} width="1200" height="900" loading="lazy" />
+  </div>
+  <div class="card__body">
+    <span class="tag">{room.type}</span>
+    <Heading class="room-card__title"><a href={`/rooms/${room.slug}/`}>{room.name}</a></Heading>
+    <ul class="card__meta">
+      <li>{room.sizeM2} m²</li>
+      <li>Sleeps {room.sleeps}</li>
+      <li>{room.beds}</li>
+    </ul>
+    <p class="muted room-card__summary">{room.summary}</p>
+    <div class="room-card__footer">
+      <p class="price">{formatNaira(room.priceNgn)} <small>/ night</small></p>
+      <a class="room-card__link" href={`/rooms/${room.slug}/`}>
+        View room<span aria-hidden="true"> →</span>
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .room-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .room-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .room-card__title {
+    margin: var(--space-2) 0 var(--space-2);
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+  }
+
+  .room-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .room-card__title a:hover {
+    color: var(--lagoon-700);
+  }
+
+  .room-card__summary {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-4);
+  }
+
+  .room-card__footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+
+  .room-card__link {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--lagoon-700);
+    white-space: nowrap;
+  }
+</style>

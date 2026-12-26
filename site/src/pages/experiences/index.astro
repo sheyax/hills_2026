@@ -1,0 +1,129 @@
+---
+import Base from "../../layouts/Base.astro";
+import { experiences } from "../../content/experiences";
+import { formatNaira } from "../../lib/format";
+---
+
+<Base
+  title="Experiences"
+  description="Floating breakfast, beachside picnics, massage cabanas, horse riding and more at Hillsview Apartment in Lagos."
+>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img src="/images/placeholders/route-experiences.svg" alt="Placeholder image: beach activities at low tide" width="1200" height="900" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Experiences</p>
+      <h1>Things to do that are worth doing</h1>
+      <p>
+        A handful of add-ons that make a weekend feel like a holiday. Book any of them with the front
+        desk, before you arrive or once you are by the pool.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ul class="experience-grid">
+        {
+          experiences.map((experience) => (
+            <li class="card experience-card">
+              <div class="card__media">
+                <img src={experience.image} alt={experience.imageAlt} width="1200" height="800" loading="lazy" />
+              </div>
+              <div class="card__body">
+                <div class="experience-card__top">
+                  <h2>{experience.name}</h2>
+                  <p class="price">{formatNaira(experience.priceNgn)}</p>
+                </div>
+                <p class="muted">{experience.summary}</p>
+                <p class="experience-card__meta">{experience.duration} · arrange with the front desk</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="experience-cta">
+        <div>
+          <h2>Free for everyone</h2>
+          <p class="muted">
+            The pool, beach, games room, playground and Wi-Fi are included with every stay and every
+            day pass. <a href="/experiences/activities/">See the daily activities</a>.
+          </p>
+        </div>
+        <a class="button button--outline" href="/contact/">Ask about add-ons</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .experience-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .experience-card__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .experience-card h2 {
+    font-size: 1.3rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .experience-card .price {
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+
+  .experience-card__meta {
+    margin: var(--space-3) 0 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .experience-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+
+  .experience-cta h2 {
+    font-size: var(--display-sm);
+    margin-bottom: var(--space-2);
+  }
+
+  .experience-cta p {
+    margin: 0;
+    max-width: 40rem;
+  }
+
+  @media (max-width: 1000px) {
+    .experience-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .experience-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,181 @@
+---
+import Base from "../../layouts/Base.astro";
+import { freeActivities } from "../../content/experiences";
+
+const schedule = [
+  { time: "07:00", name: "Guided bird walk", days: "Saturdays" },
+  { time: "09:00", name: "Pool opens", days: "Daily" },
+  { time: "10:00", name: "Kids' club", days: "School holidays" },
+  { time: "15:00", name: "Cinema matinee", days: "Weekends" },
+  { time: "17:30", name: "Beach volleyball", days: "Daily, weather permitting" },
+  { time: "18:30", name: "Firepit lighting", days: "Fridays and Saturdays" },
+  { time: "19:30", name: "Open-air film", days: "Fridays and Saturdays" },
+];
+---
+
+<Base
+  title="Activities"
+  description="Daily activities at Hillsview Apartment: pool, games room, beach volleyball, cinema nights, kids' club and guided walks."
+>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img src="/images/placeholders/facility-cinema.svg" alt="Placeholder image: open-air cinema screen at night" width="900" height="700" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Activities</p>
+      <h1>Nothing you have to sign up for</h1>
+      <p>
+        Most of what happens here is unplanned: a swim, a game of pool, a walk to the water. What
+        follows is the small structure we do keep.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container activities-layout">
+      <div>
+        <h2>Included every day</h2>
+        <ul class="activity-list">
+          {
+            freeActivities.map((activity) => (
+              <li>
+                <h3>{activity.name}</h3>
+                <p class="muted">{activity.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="schedule">
+        <h2>Daily rhythm</h2>
+        <table>
+          <caption class="visually-hidden">Daily activities and times</caption>
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">Activity</th>
+              <th scope="col">When</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              schedule.map((row) => (
+                <tr>
+                  <td>{row.time}</td>
+                  <td>{row.name}</td>
+                  <td class="muted">{row.days}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="muted schedule__note">
+          Times can move for weather and private events. The front desk has the day's list.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container cta-row">
+      <div>
+        <h2>Something more organised?</h2>
+        <p class="muted">Floating breakfast, a massage cabana or a private dinner — those are bookable add-ons.</p>
+      </div>
+      <div class="button-row">
+        <a class="button" href="/experiences/">See experiences</a>
+        <a class="button button--outline" href="/book/day-pass/">Book a day pass</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .activities-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .activity-list li {
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .activity-list h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .activity-list p {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .schedule {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .schedule table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .schedule th {
+    text-align: left;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .schedule td {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .schedule__note {
+    margin: var(--space-3) 0 0;
+    font-size: 0.85rem;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .cta-row h2 {
+    font-size: var(--display-sm);
+    margin-bottom: var(--space-2);
+  }
+
+  .cta-row p {
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .activities-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

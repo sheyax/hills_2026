@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found" description="That page does not exist. Start again from the rooms, the day pass or the gallery.">
+  <section class="section not-found">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1>This path leads into the water</h1>
+      <p class="lede">
+        The page you asked for does not exist. The rooms, the day pass and the gallery are all still
+        where you left them.
+      </p>
+      <div class="button-row">
+        <a class="button" href="/">Back to the homepage</a>
+        <a class="button button--outline" href="/rooms/">See the rooms</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    min-height: 60vh;
+    display: grid;
+    align-items: center;
+  }
+
+  .not-found h1 {
+    max-width: 18ch;
+  }
+</style>

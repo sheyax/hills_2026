@@ -1,0 +1,41 @@
+---
+import { site } from "../content/site";
+---
+
+<div class="mobile-book-bar" aria-label="Booking shortcuts">
+  <a class="button mobile-book-bar__primary" href={site.booking.overnight}>Book a stay</a>
+  <a class="button button--outline mobile-book-bar__secondary" href={site.booking.dayPass}>
+    Day pass
+  </a>
+</div>
+
+<style>
+  .mobile-book-bar {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .mobile-book-bar {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 45;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 0.5rem;
+      padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
+      background: rgba(245, 247, 244, 0.96);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .mobile-book-bar .button {
+      min-height: 3rem;
+      width: 100%;
+    }
+
+    .mobile-book-bar__secondary {
+      background: var(--white);
+    }
+  }
+</style>

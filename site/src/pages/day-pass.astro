@@ -1,0 +1,267 @@
+---
+import Base from "../layouts/Base.astro";
+import { formatNaira } from "../lib/format";
+
+const tiers = [
+  {
+    id: "day-pass",
+    name: "Day pass",
+    price: 35000,
+    childPrice: 18000,
+    detail: "Pool, beach, games room and the grounds, from 9:00 to 18:00.",
+    includes: [
+      "Lagoon pool and children's pool",
+      "Beach access and sunbeds",
+      "Games room",
+      "Changing rooms and towels",
+    ],
+  },
+  {
+    id: "day-pass-plus",
+    name: "Day Pass Plus",
+    price: 55000,
+    childPrice: 26000,
+    detail: "Everything in the day pass, plus lunch and a soft drink or juice.",
+    includes: [
+      "Everything in the day pass",
+      "One main course from the day-pass menu",
+      "Soft drink or fresh juice",
+      "Slice of cake from the counter",
+    ],
+    featured: true,
+  },
+];
+
+const included = [
+  { name: "Entrance and towels", detail: "From 9:00, with a towel and a changing room." },
+  { name: "Lagoon pool", detail: "25 m pool and a 60 cm children's pool." },
+  { name: "Beach", detail: "Sunbeds on the sand, subject to availability." },
+  { name: "Cinema", detail: "The 15:00 film, when scheduled." },
+  { name: "Children's playground", detail: "Shaded, with adult supervision required." },
+  { name: "Fire pit", detail: "Lighting at 18:00 on Fridays and Saturdays." },
+  { name: "Games room", detail: "Table tennis, pool and board games." },
+  { name: "Pool cabanas", detail: "Reserved for Day Pass Plus guests, first come." },
+];
+---
+
+<Base
+  title="Day pass"
+  description="Spend the day at Hillsview Apartment: pool, beach, games room and lunch, from ₦35,000 per adult."
+>
+  <section class="page-hero day-hero">
+    <div class="page-hero__media">
+      <img src="/images/placeholders/day-pass.svg" alt="Placeholder image: day pass poolside cabana" width="1600" height="1000" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Day pass</p>
+      <h1>Come for the day, leave lighter</h1>
+      <p>
+        Nine hours by the water, with the pool, the beach and the games room included. Lunch is
+        optional, and worth it.
+      </p>
+      <div class="button-row">
+        <a class="button" href="/book/day-pass/">Book a day pass</a>
+        <a class="button button--ghost" href="/menu/">See the menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--left">
+        <p class="eyebrow">Rates</p>
+        <h2>Two ways to spend the day</h2>
+        <p class="lede">Weekday and weekend rates are the same. Children under 3 visit free.</p>
+      </div>
+
+      <div class="grid grid--2">
+        {
+          tiers.map((tier) => (
+            <article class:list={["tier", { "tier--featured": tier.featured }]}>
+              {tier.featured && <span class="tier__badge">Most booked</span>}
+              <h3>{tier.name}</h3>
+              <p class="price">{formatNaira(tier.price)} <small>per adult</small></p>
+              <p class="price price--small">{formatNaira(tier.childPrice)} <small>per child (3–12)</small></p>
+              <p class="muted">{tier.detail}</p>
+              <ul class="tier__list">
+                {tier.includes.map((item) => <li>{item}</li>)}
+              </ul>
+              <a class="button" href="/book/day-pass/">Book {tier.name}</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="covers-title">
+    <div class="container">
+      <div class="section-head section-head--left">
+        <p class="eyebrow">What your day covers</p>
+        <h2 id="covers-title">Everything in the day pass</h2>
+      </div>
+      <ul class="included-grid">
+        {
+          included.map((item) => (
+            <li>
+              <h3>{item.name}</h3>
+              <p class="muted">{item.detail}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container day-notes">
+      <div class="prose">
+        <div class="rule-label">Before you come</div>
+        <h2>Good to know</h2>
+        <ul>
+          <li>Day passes run 9:00–18:00. The pool closes at 20:00 for overnight guests.</li>
+          <li>Bring a swimsuit and a change of clothes; towels are provided.</li>
+          <li>Outside food and drink are not permitted at the pool or on the beach.</li>
+          <li>Life jackets for children are available at the pool desk at no charge.</li>
+          <li>Group bookings of more than ten people should use the events page.</li>
+        </ul>
+      </div>
+      <div class="day-notes__card">
+        <h2>Groups and celebrations</h2>
+        <p class="muted">
+          Birthdays, school groups and team days can take over the far end of the pool with a reserved
+          area and a set menu.
+        </p>
+        <a class="button button--outline" href="/events/">Plan a group day</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .day-hero {
+    min-height: clamp(28rem, 66vh, 42rem);
+  }
+
+  .tier {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .tier--featured {
+    border: 2px solid var(--lagoon-700);
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  .tier__badge {
+    position: absolute;
+    top: -0.8rem;
+    left: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--lagoon-900);
+    color: var(--paper);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .tier h3 {
+    margin: 0;
+  }
+
+  .tier .price {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+  }
+
+  .tier .price--small {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+  }
+
+  .tier__list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 var(--space-5);
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .tier__list li {
+    position: relative;
+    padding-left: 1.3rem;
+    color: var(--ink-soft);
+  }
+
+  .tier__list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--lagoon-500);
+    font-weight: 700;
+  }
+
+  .tier .button {
+    margin-top: auto;
+  }
+
+  .included-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .included-grid h3 {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .included-grid p {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .day-notes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .day-notes__card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--sun);
+  }
+
+  .day-notes__card .muted {
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 960px) {
+    .included-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .day-notes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .included-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

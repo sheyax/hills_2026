@@ -1,0 +1,110 @@
+---
+import Base from "../../layouts/Base.astro";
+import MenuList from "../../components/MenuList.astro";
+import { drinksMenu } from "../../content/menus";
+---
+
+<Base
+  title="Drinks menu"
+  description="Drinks at Hillsview Apartment: fresh juices, Chapman, cocktails, beer, wine and spirits at the lagoon bar."
+>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img src="/images/placeholders/gallery-09.svg" alt="Placeholder image: cocktails on the bar counter" width="900" height="1200" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Drinks menu</p>
+      <h1>The bar, from noon</h1>
+      <p>
+        Fresh juice, a proper Chapman and cocktails made with the same care as the food. Happy hour is
+        17:00 to 19:00.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container menu-layout">
+      <nav class="menu-nav" aria-label="Drinks menu sections">
+        <p class="menu-nav__title">Sections</p>
+        <ul>
+          {drinksMenu.map((section) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}
+        </ul>
+        <p class="menu-nav__note muted">
+          Menu prices are demonstration examples and can be edited in
+          <code>src/content/menus.ts</code>.
+        </p>
+        <a class="button button--outline button--small" href="/menu/">Food menu</a>
+      </nav>
+
+      <MenuList sections={drinksMenu} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .menu-layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .menu-nav {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .menu-nav__title {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .menu-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .menu-nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .menu-nav a:hover {
+    color: var(--lagoon-700);
+    text-decoration: underline;
+  }
+
+  .menu-nav__note {
+    font-size: 0.8rem;
+    margin: 0;
+  }
+
+  .menu-nav code {
+    font-size: 0.78rem;
+    background: var(--white);
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .menu-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .menu-nav {
+      position: static;
+    }
+  }
+</style>

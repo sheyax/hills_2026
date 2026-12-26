@@ -1,0 +1,89 @@
+---
+import { formatNaira } from "../lib/format";
+import { rooms } from "../content/rooms";
+
+const fromPrice = Math.min(...rooms.map((room) => room.priceNgn));
+---
+
+<dialog id="book-dialog" class="book-dialog" aria-labelledby="book-dialog-title">
+  <div class="dialog-card book-dialog__card">
+    <button class="dialog-close" type="button" data-close>
+      <span aria-hidden="true">×</span>
+      <span class="visually-hidden">Close booking options</span>
+    </button>
+
+    <p class="eyebrow">Book now</p>
+    <h2 id="book-dialog-title">Overnight stay or day pass?</h2>
+    <p class="muted">Both forms are demonstrations: nothing is charged and nothing is sent.</p>
+
+    <div class="book-dialog__options">
+      <a class="book-option" href="/book/overnight/">
+        <span class="book-option__title">Overnight stay</span>
+        <span class="book-option__text">Rooms and suites from {formatNaira(fromPrice)} per night, breakfast included.</span>
+        <span class="book-option__cta" aria-hidden="true">Continue →</span>
+      </a>
+      <a class="book-option" href="/book/day-pass/">
+        <span class="book-option__title">Day pass</span>
+        <span class="book-option__text">A full day by the lagoon, with a poolside lunch option.</span>
+        <span class="book-option__cta" aria-hidden="true">Continue →</span>
+      </a>
+    </div>
+
+    <p class="book-dialog__note">
+      Prefer to talk it through? <a href="/contact/">Contact the front desk</a>.
+    </p>
+  </div>
+</dialog>
+
+<style>
+  .book-dialog__options {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .book-option {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line-strong);
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color 150ms ease,
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .book-option:hover {
+    border-color: var(--lagoon-700);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+  }
+
+  .book-option__title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .book-option__text {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  .book-option__cta {
+    margin-top: 0.4rem;
+    font-weight: 600;
+    color: var(--lagoon-700);
+  }
+
+  .book-dialog__note {
+    margin: var(--space-5) 0 0;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+import Base from "../layouts/Base.astro";
+import { offers } from "../content/offers";
+import { rooms } from "../content/rooms";
+import { formatNaira } from "../lib/format";
+
+const lowestRate = Math.min(...rooms.map((room) => room.priceNgn));
+---
+
+<Base
+  title="Offers"
+  description="Midweek escapes, family day bundles and two-night retreats at Hillsview Apartment."
+>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img src="/images/placeholders/offer-retreat.svg" alt="Placeholder image: overwater deck at sunset" width="1200" height="800" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Offers</p>
+      <h1>Reasons to stay a little longer</h1>
+      <p>
+        Three packages for this season. Each one is a starting point; tell us what you want and we will
+        adjust the details.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="offer-list">
+        {
+          offers.map((offer, index) => (
+            <article class:list={["offer", { "offer--flip": index % 2 === 1 }]}>
+              <div class="offer__media">
+                <img src={offer.image} alt={offer.imageAlt} width="1200" height="800" loading="lazy" />
+              </div>
+              <div class="offer__body">
+                <p class="offer__duration">{offer.duration}</p>
+                <h2>{offer.name}</h2>
+                <p class="offer__price">{offer.priceLabel}</p>
+                <p class="muted">{offer.summary}</p>
+                <ul class="offer__includes">
+                  {offer.includes.map((item) => <li>{item}</li>)}
+                </ul>
+                <div class="button-row">
+                  <a class="button" href="/book/overnight/">Check dates</a>
+                  <a class="button button--outline" href="/contact/">Ask a question</a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="muted offers-note">
+        Demo prices in naira, valid for the demonstration site only. Nightly room rates start at
+        {formatNaira(lowestRate)}; the packages above are priced per stay.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .offer-list {
+    display: grid;
+    gap: clamp(2rem, 6vw, 4rem);
+  }
+
+  .offer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+
+  .offer--flip .offer__media {
+    order: 2;
+  }
+
+  .offer__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
+
+  .offer__duration {
+    margin: 0 0 var(--space-2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lagoon-700);
+  }
+
+  .offer__price {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 var(--space-3);
+  }
+
+  .offer__includes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-5);
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .offer__includes li {
+    position: relative;
+    padding-left: 1.3rem;
+    color: var(--ink-soft);
+  }
+
+  .offer__includes li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--lagoon-500);
+    font-weight: 700;
+  }
+
+  .offers-note {
+    margin-top: var(--space-7);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 860px) {
+    .offer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .offer--flip .offer__media {
+      order: 0;
+    }
+  }
+</style>

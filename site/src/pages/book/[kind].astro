@@ -1,0 +1,147 @@
+---
+import Base from "../../layouts/Base.astro";
+import BookingForm from "../../components/BookingForm.astro";
+import { site } from "../../content/site";
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { kind: "overnight" },
+      props: {
+        kind: "overnight" as const,
+        title: "Book an overnight stay",
+        lede:
+          "Check dates, choose a room and review the summary. This demo validates the request and shows a confirmation screen without sending anything.",
+        image: "/images/placeholders/hero-arrival.svg",
+        imageAlt: "Placeholder image: arrival courtyard and palms",
+        includes: [
+          "Breakfast for the number of adults booked",
+          "Pool, beach, games room and Wi-Fi",
+          "Free cancellation up to 72 hours before check-in (demo terms)",
+        ],
+      },
+    },
+    {
+      params: { kind: "day-pass" },
+      props: {
+        kind: "day-pass" as const,
+        title: "Buy a day pass",
+        lede:
+          "Spend the day by the lagoon. Choose a date, tell us who is coming, and add lunch or a cabana if you like.",
+        image: "/images/placeholders/day-pass.svg",
+        imageAlt: "Placeholder image: day pass poolside cabana",
+        includes: [
+          "Pool, beach and games room from 9:00 to 18:00",
+          "Lunch included with Day Pass Plus",
+          "Children under 3 visit free",
+        ],
+      },
+    },
+  ];
+}
+
+const { kind, title, lede, image, imageAlt, includes } = Astro.props;
+---
+
+<Base title={title} description={lede}>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img src={image} alt={imageAlt} width="1600" height="1000" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Booking</p>
+      <h1>{title}</h1>
+      <p>{lede}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container booking-layout">
+      <div>
+        <BookingForm kind={kind} />
+      </div>
+
+      <aside class="booking-aside" aria-label="Booking information">
+        <h2>What is included</h2>
+        <ul>
+          {includes.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="booking-aside__note">
+          <h3>This is a demo form</h3>
+          <p class="muted">
+            Nothing is charged and nothing is sent. The submit logic lives in one function so a real
+            booking service can replace it without touching the pages.
+          </p>
+        </div>
+        <p class="muted">
+          Need a human? <a href="/contact/">Contact the front desk</a> or email
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .booking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .booking-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+
+  .booking-aside h2 {
+    font-size: var(--display-sm);
+  }
+
+  .booking-aside ul {
+    padding: 0;
+    margin: 0 0 var(--space-5);
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .booking-aside li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+
+  .booking-aside li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--lagoon-500);
+  }
+
+  .booking-aside__note {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .booking-aside__note h3 {
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 900px) {
+    .booking-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .booking-aside {
+      position: static;
+    }
+  }
+</style>

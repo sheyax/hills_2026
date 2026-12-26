@@ -1,0 +1,91 @@
+---
+import Base from "../../layouts/Base.astro";
+import RoomCard from "../../components/RoomCard.astro";
+import { rooms } from "../../content/rooms";
+---
+
+<Base
+  title="Rooms and suites"
+  description="Ten rooms and suites at Hillsview Apartment, from garden studios to an overwater terrace with a private plunge pool."
+>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img
+        src="/images/placeholders/route-rooms.svg"
+        alt="Placeholder image: guest room with a balcony"
+        width="1200"
+        height="900"
+      />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Rooms and suites</p>
+      <h1>Find the room that fits the trip</h1>
+      <p>
+        Ten rooms across four buildings. Every rate includes breakfast, pool and beach access, the
+        games room and Wi-Fi. Prices are shown per night in naira.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="rule-label">All rooms</div>
+      <ul class="room-grid">
+        {
+          rooms.map((room) => (
+            <li>
+              <RoomCard room={room} headingLevel="h2" />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="rooms-note">
+        <h2>Not sure which room?</h2>
+        <p class="muted">
+          Tell us how many people are travelling and what you want the weekend to feel like. We will
+          suggest two or three rooms rather than the most expensive one.
+        </p>
+        <div class="button-row">
+          <a class="button" href="/contact/">Ask the front desk</a>
+          <a class="button button--outline" href="/book/overnight/">Check dates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .room-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rooms-note {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .rooms-note h2 {
+    font-size: var(--display-sm);
+  }
+
+  @media (max-width: 1000px) {
+    .room-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .room-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

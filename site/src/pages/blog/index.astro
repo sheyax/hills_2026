@@ -1,0 +1,126 @@
+---
+import Base from "../../layouts/Base.astro";
+import { posts } from "../../content/posts";
+import { formatDate } from "../../lib/format";
+
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<Base
+  title="Journal"
+  description="Notes from the lagoon: packing lists, proposal planning, family days and what is happening at Hillsview Apartment."
+>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img src="/images/placeholders/post-packing.svg" alt="Placeholder image: open weekend bag on a bed" width="1200" height="800" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Journal</p>
+      <h1>Notes from the lagoon</h1>
+      <p>
+        Practical things we end up explaining at the front desk, written down so you do not have to
+        ask.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ul class="post-list">
+        {
+          sorted.map((post) => (
+            <li class="post-row">
+              <a class="post-row__media" href={`/blog/${post.slug}/`}>
+                <img src={post.image} alt={post.imageAlt} width="1200" height="800" loading="lazy" />
+              </a>
+              <div class="post-row__body">
+                <p class="post-row__meta">
+                  <time datetime={post.date}>{formatDate(post.date)}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.readingMinutes} min read</span>
+                </p>
+                <h2><a href={`/blog/${post.slug}/`}>{post.title}</a></h2>
+                <p class="muted">{post.excerpt}</p>
+                <a class="post-row__link" href={`/blog/${post.slug}/`}>
+                  Read the post<span aria-hidden="true"> →</span>
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .post-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: clamp(1.25rem, 4vw, 3rem);
+    align-items: center;
+    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .post-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .post-row__media img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius);
+    transition: transform 200ms ease;
+  }
+
+  .post-row__media:hover img {
+    transform: scale(1.02);
+  }
+
+  .post-row__meta {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 0 var(--space-2);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .post-row h2 {
+    font-size: var(--display-sm);
+    margin-bottom: var(--space-2);
+  }
+
+  .post-row h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .post-row h2 a:hover {
+    color: var(--lagoon-700);
+  }
+
+  .post-row__link {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--lagoon-700);
+  }
+
+  @media (max-width: 760px) {
+    .post-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

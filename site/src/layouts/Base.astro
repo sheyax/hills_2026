@@ -1,0 +1,66 @@
+---
+import "@fontsource/bricolage-grotesque/latin-600.css";
+import "@fontsource/bricolage-grotesque/latin-700.css";
+import "@fontsource/instrument-sans/latin-400.css";
+import "@fontsource/instrument-sans/latin-500.css";
+import "@fontsource/instrument-sans/latin-600.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import BookNowDialog from "../components/BookNowDialog.astro";
+import MobileBookBar from "../components/MobileBookBar.astro";
+import { site } from "../content/site";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#06363a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <BookNowDialog />
+    <MobileBookBar />
+
+    <script>
+      const bindDialog = (dialogId: string, openSelector: string) => {
+        const dialog = document.getElementById(dialogId) as HTMLDialogElement | null;
+        if (!dialog) return;
+
+        document.querySelectorAll<HTMLElement>(openSelector).forEach((trigger) => {
+          trigger.addEventListener("click", () => dialog.showModal());
+        });
+
+        dialog.querySelectorAll<HTMLElement>("[data-close]").forEach((button) => {
+          button.addEventListener("click", () => dialog.close());
+        });
+
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      };
+
+      bindDialog("book-dialog", "[data-open-book]");
+      bindDialog("site-nav", "[data-open-nav]");
+    </script>
+  </body>
+</html>

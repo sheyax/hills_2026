@@ -1,0 +1,93 @@
+---
+import { facilities } from "../content/facilities";
+---
+
+<section class="section section--paper" aria-labelledby="facilities-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Around the resort</p>
+      <h2 id="facilities-title">What is included, all day</h2>
+      <p class="lede">
+        Nine places to spend an afternoon. The pool, the games room and the beach are open to every
+        guest, whether you are staying the night or visiting for the day.
+      </p>
+    </div>
+  </div>
+
+  <ul class="facility-strip" tabindex="0" aria-label="Facilities, scroll sideways for more">
+    {
+      facilities.map((facility) => (
+        <li class="facility">
+          <img src={facility.image} alt={facility.imageAlt} width="900" height="700" loading="lazy" />
+          <div class="facility__caption">
+            <span class="facility__name">{facility.name}</span>
+            <span class="facility__hours">{facility.hours}</span>
+            <span class="facility__text">{facility.description}</span>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .facility-strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(16rem, 22rem);
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0;
+    list-style: none;
+    padding: 0 max(var(--gutter), calc((100vw - var(--container)) / 2)) var(--space-4);
+    scrollbar-width: thin;
+  }
+
+  .facility {
+    margin: 0;
+    list-style: none;
+    scroll-snap-align: start;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .facility img {
+    aspect-ratio: 9 / 7;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .facility__caption {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 1.1rem 1.25rem;
+  }
+
+  .facility__name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .facility__hours {
+    color: var(--lagoon-700);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .facility__text {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 640px) {
+    .facility-strip {
+      grid-auto-columns: minmax(15rem, 80vw);
+    }
+  }
+</style>

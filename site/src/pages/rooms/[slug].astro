@@ -1,0 +1,234 @@
+---
+import Base from "../../layouts/Base.astro";
+import RoomCard from "../../components/RoomCard.astro";
+import { rooms } from "../../content/rooms";
+import { formatNaira } from "../../lib/format";
+import type { Room } from "../../content/rooms";
+
+export function getStaticPaths() {
+  return rooms.map((room) => ({
+    params: { slug: room.slug },
+    props: { room },
+  }));
+}
+
+interface Props {
+  room: Room;
+}
+
+const { room } = Astro.props;
+const others = rooms.filter((other) => other.slug !== room.slug).slice(0, 3);
+---
+
+<Base
+  title={room.name}
+  description={`${room.name} at Hillsview Apartment: ${room.sizeM2} m², sleeps ${room.sleeps}, ${room.view}.`}
+>
+  <section class="page-hero room-hero">
+    <div class="page-hero__media">
+      <img src={room.image} alt={room.imageAlt} width="1200" height="900" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">{room.type}</p>
+      <h1>{room.name}</h1>
+      <p>{room.summary}</p>
+      <div class="button-row">
+        <a class="button" href={`/book/overnight/?room=${room.slug}`}>
+          Book this room · {formatNaira(room.priceNgn)}/night
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container room-detail">
+      <div class="room-detail__text">
+        <div class="rule-label">Overview</div>
+        {room.description.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <aside class="room-specs" aria-label="Room details">
+        <dl>
+          <div>
+            <dt>Size</dt>
+            <dd>{room.sizeM2} m²</dd>
+          </div>
+          <div>
+            <dt>Sleeps</dt>
+            <dd>{room.sleeps} guests</dd>
+          </div>
+          <div>
+            <dt>Beds</dt>
+            <dd>{room.beds}</dd>
+          </div>
+          <div>
+            <dt>View or outdoor space</dt>
+            <dd>{room.view}</dd>
+          </div>
+          <div class="room-specs__price">
+            <dt>Nightly rate</dt>
+            <dd>{formatNaira(room.priceNgn)} <small>per night, breakfast included</small></dd>
+          </div>
+        </dl>
+        <a class="button room-specs__cta" href={`/book/overnight/?room=${room.slug}`}>Check dates</a>
+        <p class="room-specs__note muted">
+          Demo booking. No payment is taken and nothing is sent.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="amenities-title">
+    <div class="container">
+      <div class="rule-label">Amenities and services</div>
+      <h2 id="amenities-title" class="visually-hidden">Amenities and services</h2>
+      <ul class="amenities">
+        {room.features.map((feature) => <li>{feature}</li>)}
+      </ul>
+      <p class="muted amenities__note">
+        All rooms are non-smoking. Cots, high chairs and life jackets are available at no charge.
+        <a href="/about/house-rules/">Read the house rules</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="other-rooms-title">
+    <div class="container">
+      <div class="section-head section-head--left">
+        <h2 id="other-rooms-title">Other rooms and suites</h2>
+      </div>
+      <ul class="other-rooms">
+        {others.map((other) => <li><RoomCard room={other} /></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .room-hero {
+    min-height: clamp(26rem, 62vh, 40rem);
+  }
+
+  .room-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .room-detail__text p {
+    max-width: 40rem;
+  }
+
+  .room-specs {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .room-specs dl {
+    margin: 0 0 var(--space-4);
+  }
+
+  .room-specs dl > div {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .room-specs dl > div:last-child {
+    border-bottom: 0;
+  }
+
+  .room-specs dt {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .room-specs dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .room-specs__price dd {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+
+  .room-specs__price small {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .room-specs__cta {
+    width: 100%;
+  }
+
+  .room-specs__note {
+    margin: var(--space-3) 0 0;
+    font-size: 0.8rem;
+  }
+
+  .amenities {
+    list-style: none;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.6rem 2rem;
+  }
+
+  .amenities li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+
+  .amenities li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+
+  .amenities__note {
+    max-width: 40rem;
+  }
+
+  .other-rooms {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 960px) {
+    .room-detail {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .other-rooms {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .other-rooms {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import { privacySections } from "../content/policies";
+---
+
+<Base
+  title="Privacy policy"
+  description="How the Hillsview Apartment demonstration site handles data: it does not collect or send anything."
+>
+  <section class="section">
+    <div class="container prose privacy">
+      <p class="eyebrow">Privacy</p>
+      <h1>Privacy policy</h1>
+      <p class="lede">
+        This site is a demonstration. It does not collect personal data, set advertising cookies or
+        send anything you type anywhere.
+      </p>
+
+      {
+        privacySections.map((section) => (
+          <section id={section.id}>
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </section>
+        ))
+      }
+
+      <div class="notice">
+        Before launch, replace this page with the operator's real policy, including lawful basis,
+        retention periods and contact details for data requests.
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .privacy {
+    max-width: 46rem;
+  }
+
+  .privacy h1 {
+    font-size: var(--display-md);
+  }
+</style>

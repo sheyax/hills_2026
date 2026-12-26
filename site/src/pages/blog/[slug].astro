@@ -1,0 +1,177 @@
+---
+import Base from "../../layouts/Base.astro";
+import { posts, getPost } from "../../content/posts";
+import { formatDate } from "../../lib/format";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { slug: post.slug },
+  }));
+}
+
+const { slug } = Astro.props;
+const post = getPost(slug);
+
+if (!post) {
+  throw new Error(`Unknown post: ${slug}`);
+}
+
+const related = posts.filter((other) => other.slug !== post.slug).slice(0, 2);
+---
+
+<Base title={post.title} description={post.excerpt}>
+  <article>
+    <section class="page-hero">
+      <div class="page-hero__media">
+        <img src={post.image} alt={post.imageAlt} width="1200" height="800" />
+      </div>
+      <div class="container">
+        <p class="eyebrow">Journal</p>
+        <h1>{post.title}</h1>
+        <p class="post-meta">
+          <time datetime={post.date}>{formatDate(post.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{post.readingMinutes} min read</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container post-layout">
+        <div class="prose post-body">
+          <p class="lede">{post.excerpt}</p>
+          {
+            post.body.map((block) => {
+              if (block.kind === "h2") return <h2>{block.text}</h2>;
+              if (block.kind === "ul")
+                return (
+                  <ul>
+                    {block.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                );
+              return <p>{block.text}</p>;
+            })
+          }
+
+          <div class="post-cta">
+            <h2>Stay the weekend</h2>
+            <p class="muted">
+              Rooms from the low hundreds of thousands of naira, breakfast included. Day passes are
+              the easy way to try it first.
+            </p>
+            <div class="button-row">
+              <a class="button" href="/book/overnight/">Check dates</a>
+              <a class="button button--outline" href="/day-pass/">Day pass</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="post-aside">
+          <p class="post-aside__title">More from the journal</p>
+          <ul>
+            {
+              related.map((other) => (
+                <li>
+                  <a href={`/blog/${other.slug}/`}>
+                    <img src={other.image} alt={other.imageAlt} width="1200" height="800" loading="lazy" />
+                    <span>{other.title}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .post-meta {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(245, 247, 244, 0.8);
+  }
+
+  .post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .post-body .lede {
+    font-size: var(--text-xl);
+    color: var(--ink-soft);
+  }
+
+  .post-cta {
+    margin-top: var(--space-7);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--sun);
+  }
+
+  .post-cta h2 {
+    font-size: var(--display-sm);
+  }
+
+  .post-cta .muted {
+    color: var(--ink-soft);
+  }
+
+  .post-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+  }
+
+  .post-aside__title {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+  }
+
+  .post-aside ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .post-aside a {
+    display: grid;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .post-aside img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (max-width: 900px) {
+    .post-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .post-aside {
+      position: static;
+    }
+  }
+</style>

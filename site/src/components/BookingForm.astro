@@ -1,0 +1,393 @@
+---
+import { rooms } from "../content/rooms";
+import { formatNaira } from "../lib/format";
+
+interface Props {
+  kind: "overnight" | "day-pass";
+}
+
+const { kind } = Astro.props;
+const isOvernight = kind === "overnight";
+---
+
+<form class="booking-form" novalidate data-booking-form data-kind={kind}>
+  <div class="form-status" role="alert" data-form-status hidden></div>
+
+  <fieldset class="booking-group">
+    <legend>Your stay</legend>
+    <div class="form-grid">
+      {
+        isOvernight ? (
+          <>
+            <div class="field">
+              <label for="checkIn">Check-in</label>
+              <input id="checkIn" name="checkIn" type="date" required data-min-today />
+              <p class="field-error" data-error-for="checkIn"></p>
+            </div>
+            <div class="field">
+              <label for="checkOut">Check-out</label>
+              <input id="checkOut" name="checkOut" type="date" required data-after-checkin />
+              <p class="field-error" data-error-for="checkOut"></p>
+            </div>
+          </>
+        ) : (
+          <div class="field">
+            <label for="visitDate">Visit date</label>
+            <input id="visitDate" name="visitDate" type="date" required data-min-today />
+            <p class="field-error" data-error-for="visitDate"></p>
+          </div>
+        )
+      }
+
+      <div class="field">
+        <label for="adults">Adults</label>
+        <input id="adults" name="adults" type="number" min="1" max="20" value="2" required inputmode="numeric" />
+        <p class="field-error" data-error-for="adults"></p>
+      </div>
+
+      <div class="field">
+        <label for="children">Children (under 12)</label>
+        <input id="children" name="children" type="number" min="0" max="20" value="0" inputmode="numeric" />
+        <p class="field-error" data-error-for="children"></p>
+      </div>
+
+      {
+        isOvernight && (
+          <div class="field field--wide">
+            <label for="roomSlug">Room</label>
+            <select id="roomSlug" name="roomSlug">
+              <option value="no-preference">No preference — suggest a room</option>
+              {rooms.map((room) => (
+                <option value={room.slug}>
+                  {room.name} · {formatNaira(room.priceNgn)}/night · sleeps {room.sleeps}
+                </option>
+              ))}
+            </select>
+            <p class="field-hint">Rates include breakfast. Nothing is reserved in this demo.</p>
+            <p class="field-error" data-error-for="roomSlug"></p>
+          </div>
+        )
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="booking-group">
+    <legend>Lead guest</legend>
+    <div class="form-grid">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+        <p class="field-error" data-error-for="name"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+        <p class="field-error" data-error-for="email"></p>
+      </div>
+      <div class="field field--wide">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+        <p class="field-error" data-error-for="phone"></p>
+      </div>
+    </div>
+  </fieldset>
+
+  {
+    kind === "day-pass" && (
+      <div class="field">
+        <span class="field-label" id="addons-label">Add-ons (optional)</span>
+        <div class="checkboxes" role="group" aria-labelledby="addons-label">
+          <label class="checkbox"><input type="checkbox" name="addOns" value="cabana" /> Reserved cabana</label>
+          <label class="checkbox"><input type="checkbox" name="addOns" value="lunch" /> Lunch for the table</label>
+          <label class="checkbox"><input type="checkbox" name="addOns" value="spa" /> 30-minute spa add-on</label>
+        </div>
+      </div>
+    )
+  }
+
+  <button class="button booking-submit" type="submit">Review request</button>
+  <p class="muted booking-note">
+    This is a front-end demonstration. No payment is taken, no data leaves this page and the
+    confirmation is generated locally.
+  </p>
+</form>
+
+<section class="booking-confirmation" hidden data-booking-confirmation tabindex="-1">
+  <p class="eyebrow">Demo confirmation</p>
+  <h2 data-confirmation-title>Request received</h2>
+  <p>
+    Reference <strong data-confirmation-reference></strong>. Nothing has been sent or charged — this
+    screen exists so the booking journey can be tested end to end.
+  </p>
+  <dl class="booking-summary" data-confirmation-summary></dl>
+  <div class="button-row">
+    <button class="button button--outline" type="button" data-booking-reset>
+      Make another request
+    </button>
+    <a class="button button--outline" href="/">Back to the homepage</a>
+  </div>
+</section>
+
+<style>
+  .booking-form {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .booking-group {
+    border: 0;
+    padding: 0;
+    margin: 0 0 var(--space-5);
+  }
+
+  .booking-group legend {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+  }
+
+  .field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .field-label {
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 0.4rem;
+  }
+
+  .checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 400;
+  }
+
+  .checkbox input {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .booking-submit {
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+
+  .booking-note {
+    margin: var(--space-3) 0 0;
+    font-size: 0.85rem;
+  }
+
+  .booking-confirmation {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .booking-confirmation:focus-visible {
+    outline: 3px solid var(--focus);
+  }
+
+  .booking-summary {
+    display: grid;
+    gap: 0.5rem;
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--paper-2);
+  }
+
+  .booking-summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.4rem;
+  }
+
+  .booking-summary > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .booking-summary dt {
+    color: var(--ink-muted);
+  }
+
+  .booking-summary dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 500;
+  }
+</style>
+
+<script>
+  import { rooms } from "../content/rooms";
+  import { formatNaira } from "../lib/format";
+  import { submitBooking, validateBooking } from "../lib/booking";
+  import type { BookingRequest } from "../lib/booking";
+
+  const form = document.querySelector<HTMLFormElement>("[data-booking-form]");
+  const confirmation = document.querySelector<HTMLElement>("[data-booking-confirmation]");
+  const status = document.querySelector<HTMLElement>("[data-form-status]");
+
+  const today = new Date();
+  const iso = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  };
+
+  if (form) {
+    const kind = form.dataset.kind === "day-pass" ? "day-pass" : "overnight";
+    const minToday = iso(today);
+    form.querySelectorAll<HTMLInputElement>("[data-min-today]").forEach((input) => {
+      input.min = minToday;
+    });
+
+    const checkIn = form.querySelector<HTMLInputElement>("#checkIn");
+    const checkOut = form.querySelector<HTMLInputElement>("#checkOut");
+    const syncCheckoutMin = () => {
+      if (checkIn && checkOut && checkIn.value) {
+        const next = new Date(`${checkIn.value}T12:00:00`);
+        next.setDate(next.getDate() + 1);
+        checkOut.min = iso(next);
+      }
+    };
+    checkIn?.addEventListener("change", syncCheckoutMin);
+    syncCheckoutMin();
+
+    const roomSelect = form.querySelector<HTMLSelectElement>("#roomSlug");
+    const requestedRoom = new URLSearchParams(window.location.search).get("room");
+    if (roomSelect && requestedRoom && rooms.some((room) => room.slug === requestedRoom)) {
+      roomSelect.value = requestedRoom;
+    }
+
+    const setError = (field: string, message: string | undefined) => {      const input = form.querySelector<HTMLElement>(`[name="${field}"]`);
+      const slot = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+      if (slot) slot.textContent = message ?? "";
+      if (input) {
+        if (message) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+      }
+    };
+
+    const readRequest = (): BookingRequest => {
+      const data = new FormData(form);
+      const base = {
+        name: String(data.get("name") ?? "").trim(),
+        email: String(data.get("email") ?? "").trim(),
+        phone: String(data.get("phone") ?? "").trim(),
+        adults: Number(data.get("adults") ?? 0),
+        children: Number(data.get("children") ?? 0),
+      };
+      if (kind === "overnight") {
+        return {
+          ...base,
+          kind: "overnight",
+          checkIn: String(data.get("checkIn") ?? ""),
+          checkOut: String(data.get("checkOut") ?? ""),
+          roomSlug: String(data.get("roomSlug") ?? "no-preference"),
+        };
+      }
+      return {
+        ...base,
+        kind: "day-pass",
+        visitDate: String(data.get("visitDate") ?? ""),
+        addOns: data.getAll("addOns").map(String),
+      };
+    };
+
+    const summaryRows = (request: BookingRequest): Array<[string, string]> => {
+      const guests = `${request.adults} adult${request.adults === 1 ? "" : "s"}, ${request.children} child${request.children === 1 ? "" : "ren"}`;
+      if (request.kind === "overnight") {
+        const room = rooms.find((item) => item.slug === request.roomSlug);
+        return [
+          ["Type", "Overnight stay"],
+          ["Dates", `${request.checkIn} → ${request.checkOut}`],
+          ["Room", room ? `${room.name} · ${formatNaira(room.priceNgn)}/night` : "No preference"],
+          ["Guests", guests],
+          ["Guest", `${request.name} · ${request.email} · ${request.phone}`],
+        ];
+      }
+      return [
+        ["Type", "Day pass"],
+        ["Date", request.visitDate],
+        ["Guests", guests],
+        ["Add-ons", request.addOns.length ? request.addOns.join(", ") : "None"],
+        ["Guest", `${request.name} · ${request.email} · ${request.phone}`],
+      ];
+    };
+
+    const fields = ["checkIn", "checkOut", "visitDate", "adults", "children", "roomSlug", "name", "email", "phone"];
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const request = readRequest();
+      const errors = validateBooking(request);
+      fields.forEach((field) => setError(field, errors[field]));
+
+      const errorCount = Object.keys(errors).length;
+      if (status) {
+        if (errorCount > 0) {
+          status.hidden = false;
+          status.textContent = `Please check ${errorCount} field${errorCount === 1 ? "" : "s"} and try again.`;
+          const first = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+          first?.focus();
+        } else {
+          status.hidden = true;
+          status.textContent = "";
+        }
+      }
+      if (errorCount > 0) return;
+
+      const result = submitBooking(request);
+      const reference = document.querySelector<HTMLElement>("[data-confirmation-reference]");
+      if (reference) reference.textContent = result.reference;
+      const list = document.querySelector<HTMLElement>("[data-confirmation-summary]");
+      if (list) {
+        list.innerHTML = "";
+        summaryRows(request).forEach(([label, value]) => {
+          const row = document.createElement("div");
+          const dt = document.createElement("dt");
+          dt.textContent = label;
+          const dd = document.createElement("dd");
+          dd.textContent = value;
+          row.append(dt, dd);
+          list.append(row);
+        });
+      }
+      form.hidden = true;
+      if (confirmation) {
+        confirmation.hidden = false;
+        confirmation.focus();
+        confirmation.scrollIntoView({ block: "start" });
+      }
+    });
+
+    document.querySelector<HTMLElement>("[data-booking-reset]")?.addEventListener("click", () => {
+      form.reset();
+      fields.forEach((field) => setError(field, undefined));
+      if (status) {
+        status.hidden = true;
+        status.textContent = "";
+      }
+      syncCheckoutMin();
+      if (confirmation) confirmation.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>("#name")?.focus();
+    });
+  }
+</script>

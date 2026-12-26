@@ -1,0 +1,205 @@
+---
+import { rooms, roomTypes } from "../content/rooms";
+import RoomCard from "./RoomCard.astro";
+---
+
+<section class="section" id="rooms" aria-labelledby="rooms-title">
+  <div class="container">
+    <div class="section-head section-head--left">
+      <p class="eyebrow">Where you sleep</p>
+      <h2 id="rooms-title">Ten rooms, one lagoon</h2>
+      <p class="lede">
+        From a garden studio to a suite with its own plunge pool. Every room includes breakfast and
+        access to the pool, beach and games room.
+      </p>
+    </div>
+
+    <div class="browser" data-room-browser hidden>
+      <div class="browser__group" role="group" aria-label="Filter rooms by type">
+        <button class="chip" type="button" data-type-filter="all" aria-pressed="true">All rooms</button>
+        {
+          roomTypes.map((type) => (
+            <button class="chip" type="button" data-type-filter={type} aria-pressed="false">
+              {type}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="browser__group browser__group--guests">
+        <label for="guests-filter">Guests</label>
+        <select id="guests-filter" data-guests-filter>
+          <option value="0">Any</option>
+          <option value="2">2 or more</option>
+          <option value="3">3 or more</option>
+          <option value="4">4 or more</option>
+          <option value="5">5 or more</option>
+        </select>
+      </div>
+
+      <p class="browser__count muted" aria-live="polite">
+        Showing <span data-room-count>{rooms.length}</span> of {rooms.length} rooms
+      </p>
+    </div>
+
+    <ul class="room-grid" data-room-grid>
+      {
+        rooms.map((room) => (
+          <li data-type={room.type} data-sleeps={room.sleeps}>
+            <RoomCard room={room} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <noscript>
+      <p class="muted">All rooms are listed above. Filters need JavaScript.</p>
+    </noscript>
+
+    <div class="browser__more">
+      <a class="button button--outline" href="/rooms/">Compare all rooms</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const browser = document.querySelector<HTMLElement>("[data-room-browser]");
+  const grid = document.querySelector<HTMLElement>("[data-room-grid]");
+  if (browser && grid) {
+    browser.hidden = false;
+    const items = Array.from(grid.querySelectorAll<HTMLElement>("li[data-type]"));
+    const typeButtons = Array.from(
+      browser.querySelectorAll<HTMLButtonElement>("[data-type-filter]"),
+    );
+    const guestsSelect = browser.querySelector<HTMLSelectElement>("[data-guests-filter]");
+    const count = browser.querySelector<HTMLElement>("[data-room-count]");
+
+    let activeType = "all";
+
+    const apply = () => {
+      const minSleeps = Number(guestsSelect?.value ?? 0);
+      let shown = 0;
+      items.forEach((item) => {
+        const matchesType = activeType === "all" || item.dataset.type === activeType;
+        const matchesGuests = Number(item.dataset.sleeps ?? 0) >= minSleeps;
+        const visible = matchesType && matchesGuests;
+        item.hidden = !visible;
+        if (visible) shown += 1;
+      });
+      if (count) count.textContent = String(shown);
+    };
+
+    typeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeType = button.dataset.typeFilter ?? "all";
+        typeButtons.forEach((other) =>
+          other.setAttribute("aria-pressed", String(other === button)),
+        );
+        apply();
+      });
+    });
+
+    guestsSelect?.addEventListener("change", apply);
+    apply();
+  }
+</script>
+
+<style>
+  .browser {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .browser[hidden] {
+    display: none;
+  }
+
+  .browser__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .browser__group--guests {
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .browser__group--guests label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .browser__group--guests select {
+    min-height: 2.5rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line-strong);
+    background: var(--white);
+    font: inherit;
+  }
+
+  .chip {
+    min-height: 2.5rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .chip[aria-pressed="true"] {
+    background: var(--lagoon-900);
+    border-color: var(--lagoon-900);
+    color: var(--paper);
+  }
+
+  .browser__count {
+    margin: 0 0 0 auto;
+    font-size: var(--text-sm);
+  }
+
+  .room-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .room-grid li[hidden] {
+    display: none;
+  }
+
+  .browser__more {
+    margin-top: var(--space-6);
+    text-align: center;
+  }
+
+  @media (max-width: 1000px) {
+    .room-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .room-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .browser__count {
+      margin-left: 0;
+    }
+  }
+</style>

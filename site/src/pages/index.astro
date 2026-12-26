@@ -1,0 +1,426 @@
+---
+import Base from "../layouts/Base.astro";
+import RoomBrowser from "../components/RoomBrowser.astro";
+import FacilitiesGallery from "../components/FacilitiesGallery.astro";
+import SocialStrip from "../components/SocialStrip.astro";
+import { offers } from "../content/offers";
+
+const routes = [
+  {
+    title: "Rooms",
+    text: "Ten rooms and suites, from a garden studio to an overwater terrace with a plunge pool.",
+    href: "/rooms/",
+    image: "/images/placeholders/route-rooms.svg",
+    alt: "Placeholder image: guest room with a balcony",
+  },
+  {
+    title: "Experiences",
+    text: "Floating breakfast, a massage cabana, horse riding at low tide and a fire on the sand.",
+    href: "/experiences/",
+    image: "/images/placeholders/route-experiences.svg",
+    alt: "Placeholder image: beach activities at low tide",
+  },
+  {
+    title: "Restaurant",
+    text: "A kitchen that cooks what comes in that morning, and a bar that stays open late.",
+    href: "/menu/",
+    image: "/images/placeholders/route-restaurant.svg",
+    alt: "Placeholder image: restaurant terrace at dusk",
+  },
+];
+---
+
+<Base title="Hillsview Apartment — a lagoon-side stay in Lagos">
+  <section class="hero">
+    <div class="hero__media">
+      <img
+        src="/images/placeholders/hero-lagoon.svg"
+        alt="Placeholder image: lagoon pool at golden hour"
+        width="1600"
+        height="1000"
+      />
+    </div>
+    <div class="container hero__content">
+      <p class="eyebrow">Lekki, Lagos</p>
+      <h1>A lagoon-side stay that feels a world away</h1>
+      <p class="hero__lede">
+        Ten rooms, a quiet pool and a beach you can walk to barefoot. Stay the night or come for the
+        day — breakfast is included either way.
+      </p>
+      <div class="button-row">
+        <button class="button" type="button" data-open-book>Book a stay</button>
+        <a class="button button--ghost" href="/day-pass/">Buy a day pass</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="intro-title">
+    <div class="container intro">
+      <div class="intro__text">
+        <p class="eyebrow">Welcome</p>
+        <h2 id="intro-title">The water is the point</h2>
+        <p class="lede">
+          Hillsview sits on the quiet side of the lagoon, close enough to the city for a weekend and
+          far enough to forget it. We keep the resort small on purpose: one pool, one kitchen, and
+          enough staff to remember how you take your coffee.
+        </p>
+      </div>
+      <ul class="selling-points">
+        <li>
+          <span class="selling-points__number" aria-hidden="true">01</span>
+          <h3>Lagoon at your door</h3>
+          <p>Overwater rooms, beachfront terraces and a pool that borrows its colour from the water.</p>
+        </li>
+        <li>
+          <span class="selling-points__number" aria-hidden="true">02</span>
+          <h3>One price, breakfast in</h3>
+          <p>Every stay includes breakfast, pool and beach access, the games room and Wi-Fi.</p>
+        </li>
+        <li>
+          <span class="selling-points__number" aria-hidden="true">03</span>
+          <h3>Space to slow down</h3>
+          <p>No queues for sunbeds, no piped music at the pool and no schedule you have to keep.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="review-slot">
+        <div>
+          <p class="eyebrow">Guest reviews</p>
+          <h2 id="reviews-title">Reviews, when they are real</h2>
+          <p class="muted">
+            This slot is intentionally empty. Verified scores from Google, Booking.com and
+            Tripadvisor will appear here once the resort has its own listings. We do not invent
+            ratings, award badges or review counts.
+          </p>
+        </div>
+        <ul class="review-slot__placeholders" aria-label="Reserved review slots">
+          <li><span>Google</span><span class="review-slot__empty">—</span></li>
+          <li><span>Booking.com</span><span class="review-slot__empty">—</span></li>
+          <li><span>Tripadvisor</span><span class="review-slot__empty">—</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="routes-title">
+    <div class="container">
+      <div class="section-head section-head--left">
+        <p class="eyebrow">Choose your day</p>
+        <h2 id="routes-title">Three ways in</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          routes.map((route) => (
+            <a class="route-card" href={route.href}>
+              <span class="route-card__media">
+                <img src={route.image} alt={route.alt} width="1200" height="900" loading="lazy" />
+              </span>
+              <span class="route-card__body">
+                <span class="route-card__title">{route.title}</span>
+                <span class="route-card__text">{route.text}</span>
+                <span class="route-card__cta" aria-hidden="true">Explore →</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <RoomBrowser />
+  <FacilitiesGallery />
+
+  <section class="section" aria-labelledby="offers-title">
+    <div class="container">
+      <div class="section-head section-head--left">
+        <p class="eyebrow">Offers, retreats and events</p>
+        <h2 id="offers-title">Reasons to come back</h2>
+        <p class="lede">
+          A midweek escape, a family day on the water and a full weekend of celebrations. Offers are
+          examples for this demo and can be changed in one content file.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        {
+          offers.map((offer) => (
+            <article class="card">
+              <div class="card__media">
+                <img src={offer.image} alt={offer.imageAlt} width="1200" height="800" loading="lazy" />
+              </div>
+              <div class="card__body">
+                <span class="tag">{offer.duration}</span>
+                <h3>{offer.name}</h3>
+                <p class="muted">{offer.summary}</p>
+                <a class="room-card__link" href="/offers/">See the offer<span aria-hidden="true"> →</span></a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="events-row">
+        <div>
+          <h3>Bring the celebration</h3>
+          <p class="muted">Team days, birthdays and weddings on the sand, with the whole resort for the people who matter.</p>
+        </div>
+        <div class="button-row">
+          <a class="button button--outline" href="/events/">Events at Hillsview</a>
+          <a class="button button--outline" href="/book/overnight/">Plan a stay</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SocialStrip />
+
+  <section class="section section--tight">
+    <div class="container cta-band">
+      <div>
+        <h2>Ready when you are</h2>
+        <p class="muted">Check dates, choose a room and see the whole thing summarised before you decide.</p>
+      </div>
+      <div class="button-row">
+        <button class="button" type="button" data-open-book>Book a stay</button>
+        <a class="button button--outline" href="/day-pass/">Day pass</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: clamp(32rem, 86vh, 46rem);
+    padding-block: clamp(5rem, 12vw, 8rem) clamp(3rem, 6vw, 5rem);
+    color: var(--paper);
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(3, 20, 22, 0.35), rgba(3, 20, 22, 0.15) 40%, rgba(3, 20, 22, 0.8)),
+      radial-gradient(60% 60% at 20% 30%, rgba(3, 20, 22, 0.35), transparent 70%);
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+
+  .hero .eyebrow {
+    color: var(--sun);
+  }
+
+  .hero__lede {
+    max-width: 38rem;
+    color: rgba(245, 247, 244, 0.92);
+    font-size: var(--text-lg);
+  }
+
+  .hero .button--ghost {
+    border-color: rgba(245, 247, 244, 0.7);
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .selling-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .selling-points li {
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .selling-points li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .selling-points h3 {
+    margin: var(--space-2) 0 var(--space-2);
+  }
+
+  .selling-points p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .selling-points__number {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--lagoon-700);
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+  }
+
+  .review-slot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .review-slot h2 {
+    font-size: var(--display-sm);
+  }
+
+  .review-slot__placeholders {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .review-slot__placeholders li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.1rem;
+    border: 2px dashed var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .review-slot__empty {
+    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+  }
+
+  .route-card {
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--line);
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .route-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+  }
+
+  .route-card__media img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .route-card__body {
+    display: grid;
+    gap: 0.4rem;
+    padding: clamp(1rem, 2vw, 1.4rem);
+  }
+
+  .route-card__title {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+
+  .route-card__text {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  .route-card__cta {
+    margin-top: 0.4rem;
+    color: var(--lagoon-700);
+    font-weight: 600;
+  }
+
+  .events-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+
+  .events-row h3 {
+    margin-bottom: var(--space-2);
+  }
+
+  .events-row p {
+    margin: 0;
+    max-width: 38rem;
+  }
+
+  .cta-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: var(--radius-lg);
+    background: var(--sun);
+    color: var(--ink);
+  }
+
+  .cta-band h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .cta-band .muted {
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 900px) {
+    .intro,
+    .review-slot {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

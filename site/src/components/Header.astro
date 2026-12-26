@@ -1,0 +1,315 @@
+---
+import { site } from "../content/site";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <button
+      class="icon-button site-header__menu"
+      type="button"
+      data-open-nav
+      aria-haspopup="dialog"
+    >
+      <span class="icon-button__bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Open menu</span>
+    </button>
+
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <span class="brand__name">{site.shortName}</span>
+      <span class="brand__sub">Apartment</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {
+          site.nav.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button class="button button--small site-header__book" type="button" data-open-book>
+      Book now
+    </button>
+  </div>
+</header>
+
+<dialog id="site-nav" class="nav-dialog" aria-label="Site menu">
+  <div class="nav-dialog__panel">
+    <div class="nav-dialog__top">
+      <span class="brand brand--light">
+        <span class="brand__name">{site.shortName}</span>
+        <span class="brand__sub">Apartment</span>
+      </span>
+      <button class="icon-button icon-button--light" type="button" data-close>
+        <span class="icon-button__close" aria-hidden="true"></span>
+        <span class="visually-hidden">Close menu</span>
+      </button>
+    </div>
+
+    <nav aria-label="Site">
+      <ul class="nav-dialog__list">
+        <li><a href="/">Home</a></li>
+        {
+          site.nav.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-dialog__actions">
+      <a class="button" href={site.booking.overnight}>Book a stay</a>
+      <a class="button button--ghost" href={site.booking.dayPass}>Buy a day pass</a>
+    </div>
+
+    <p class="nav-dialog__contact">
+      <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      <span aria-hidden="true">·</span>
+      <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
+    </p>
+  </div>
+</dialog>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--lagoon-900);
+    color: var(--paper);
+    border-bottom: 1px solid rgba(245, 247, 244, 0.12);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--header-h);
+  }
+
+  .site-header__menu {
+    display: none;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    color: var(--paper);
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand__sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--lagoon-300);
+  }
+
+  .site-nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.6vw, 1.4rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a {
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    padding: 0.4rem 0.1rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  .site-nav a:hover {
+    border-bottom-color: var(--sun);
+  }
+
+  .site-nav a[aria-current="page"] {
+    border-bottom-color: var(--coral);
+  }
+
+  .site-header__book {
+    margin-left: var(--space-4);
+  }
+
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1.5px solid rgba(245, 247, 244, 0.4);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .icon-button__bars,
+  .icon-button__bars::before,
+  .icon-button__bars::after {
+    display: block;
+    width: 1.1rem;
+    height: 2px;
+    background: currentColor;
+    content: "";
+  }
+
+  .icon-button__bars {
+    position: relative;
+  }
+
+  .icon-button__bars::before {
+    position: absolute;
+    top: -6px;
+  }
+
+  .icon-button__bars::after {
+    position: absolute;
+    top: 6px;
+  }
+
+  .icon-button__close {
+    position: relative;
+    display: block;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .icon-button__close::before,
+  .icon-button__close::after {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    content: "";
+  }
+
+  .icon-button__close::before {
+    transform: rotate(45deg);
+  }
+
+  .icon-button__close::after {
+    transform: rotate(-45deg);
+  }
+
+  .icon-button--light {
+    border-color: rgba(245, 247, 244, 0.4);
+    color: var(--paper);
+  }
+
+  .nav-dialog {
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: var(--lagoon-900);
+    color: var(--paper);
+  }
+
+  .nav-dialog::backdrop {
+    background: rgba(3, 20, 22, 0.7);
+  }
+
+  .nav-dialog__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: clamp(1.25rem, 5vw, 3rem);
+    min-height: 100%;
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+
+  .nav-dialog__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-dialog__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .nav-dialog__list a {
+    display: block;
+    padding: 0.55rem 0;
+    color: var(--paper);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 6vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    border-bottom: 1px solid rgba(245, 247, 244, 0.12);
+  }
+
+  .nav-dialog__list a:hover {
+    color: var(--sun);
+  }
+
+  .nav-dialog__actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .nav-dialog__contact {
+    margin: 0;
+    color: var(--lagoon-300);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .nav-dialog__contact a {
+    color: inherit;
+  }
+
+  @media (max-width: 1080px) {
+    .site-nav {
+      display: none;
+    }
+
+    .site-header__menu {
+      display: inline-flex;
+      order: -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .site-header__book {
+      display: none;
+    }
+  }
+</style>

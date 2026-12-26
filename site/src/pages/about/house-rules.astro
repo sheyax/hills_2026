@@ -1,0 +1,112 @@
+---
+import Base from "../../layouts/Base.astro";
+import { houseRules } from "../../content/policies";
+---
+
+<Base
+  title="House rules"
+  description="Check-in times, children and pool policy, quiet hours, cancellation terms and the rest of the house rules at Hillsview Apartment."
+>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img src="/images/placeholders/contact-terrace.svg" alt="Placeholder image: front desk terrace" width="1200" height="800" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Policies</p>
+      <h1>House rules</h1>
+      <p>
+        The short version: be kind to the water, the staff and the people in the next room. The longer
+        version is below.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container rules-layout">
+      <nav class="rules-nav" aria-label="House rules sections">
+        <p class="rules-nav__title">On this page</p>
+        <ul>
+          {houseRules.map((section) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="prose rules-body">
+        {
+          houseRules.map((section) => (
+            <section id={section.id}>
+              <h2>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {section.items && (
+                <ul>
+                  {section.items.map((item) => <li>{item}</li>)}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+        <div class="notice">
+          These terms describe the demonstration booking flow on this site. A real booking service
+          must publish its own terms before taking payment.
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rules-layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .rules-nav {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+
+  .rules-nav__title {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+  }
+
+  .rules-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .rules-nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .rules-nav a:hover {
+    color: var(--lagoon-700);
+    text-decoration: underline;
+  }
+
+  .rules-body section {
+    padding-bottom: var(--space-4);
+  }
+
+  @media (max-width: 860px) {
+    .rules-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rules-nav {
+      position: static;
+    }
+  }
+</style>

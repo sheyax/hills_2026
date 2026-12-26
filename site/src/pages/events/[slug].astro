@@ -1,0 +1,211 @@
+---
+import Base from "../../layouts/Base.astro";
+import { events } from "../../content/events";
+import { site } from "../../content/site";
+import type { ResortEvent } from "../../content/events";
+
+export function getStaticPaths() {
+  return events.map((event) => ({
+    params: { slug: event.slug },
+    props: { event },
+  }));
+}
+
+interface Props {
+  event: ResortEvent;
+}
+
+const { event } = Astro.props;
+const enquiryHref = `mailto:${site.contact.email}?subject=${encodeURIComponent(`Event enquiry: ${event.name}`)}`;
+const others = events.filter((other) => other.slug !== event.slug);
+---
+
+<Base
+  title={`${event.name} events`}
+  description={`${event.name} at Hillsview Apartment: ${event.summary}`}
+>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img src={event.image} alt={event.imageAlt} width="1200" height="800" />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Events · {event.capacity}</p>
+      <h1>{event.name}</h1>
+      <p>{event.tagline}</p>
+      <div class="button-row">
+        <a class="button" href={enquiryHref}>Enquire about your event</a>
+        <a class="button button--ghost" href="/events/">All events</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container event-detail">
+      <div class="prose">
+        <div class="rule-label">The day</div>
+        <h2>How it usually works</h2>
+        <p>{event.summary}</p>
+        <p>
+          We plan each event around the tide and the light, then build the rest around that. Most
+          gatherings arrive in the afternoon, eat as the sun drops and finish by the firepit.
+        </p>
+        <p>
+          <strong>Ideal for:</strong> {event.idealFor}.
+        </p>
+      </div>
+
+      <aside class="event-aside">
+        <h2>What is included</h2>
+        <ul>
+          {event.inclusions.map((item) => <li>{item}</li>)}
+        </ul>
+        <dl>
+          <div><dt>Capacity</dt><dd>{event.capacity}</dd></div>
+          <div><dt>Ideal for</dt><dd>{event.idealFor}</dd></div>
+        </dl>
+        <a class="button" href={enquiryHref}>Start an enquiry</a>
+        <p class="event-aside__note muted">
+          The enquiry opens your email app with the event name in the subject. Nothing is sent from
+          this site.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <h2>Other ways to gather</h2>
+      <ul class="other-events">
+        {
+          others.map((other) => (
+            <li>
+              <a href={`/events/${other.slug}/`}>
+                <span class="other-events__name">{other.name}</span>
+                <span class="other-events__capacity">{other.capacity}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .event-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .event-aside {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .event-aside h2 {
+    font-size: var(--display-sm);
+  }
+
+  .event-aside ul {
+    padding: 0;
+    margin: 0 0 var(--space-5);
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .event-aside li {
+    position: relative;
+    padding-left: 1.3rem;
+  }
+
+  .event-aside li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+
+  .event-aside dl {
+    margin: 0 0 var(--space-4);
+  }
+
+  .event-aside dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .event-aside dt {
+    color: var(--ink-muted);
+  }
+
+  .event-aside dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .event-aside__note {
+    margin: var(--space-3) 0 0;
+    font-size: 0.8rem;
+  }
+
+  .other-events {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .other-events a {
+    display: grid;
+    gap: 0.25rem;
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .other-events a:hover {
+    border-color: var(--lagoon-700);
+  }
+
+  .other-events__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+  }
+
+  .other-events__capacity {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 900px) {
+    .event-detail {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .other-events {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
