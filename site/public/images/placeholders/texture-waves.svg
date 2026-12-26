@@ -9,7 +9,4 @@
   <circle cx="1248" cy="168" r="54" fill="#FFC752" opacity="0.85"/>
   <path d="M0 372 C 400.0 324.0, 720.0 420.0, 1120.0 354.0 S 1440.0 336.0, 1600 360.0 L 1600 600 L 0 600 Z" fill="#06363A" opacity="0.55"/>
   <path d="M0 444 C 320.0 414.0, 800.0 480.0, 1200.0 432.0 S 1472.0 420.0, 1600 444 L 1600 600 L 0 600 Z" fill="#13897E" opacity="0.45"/>
-  <text x="96" y="72" font-family="system-ui, sans-serif" font-size="13" fill="#F5F7F4" opacity="0.85" letter-spacing="2">HILLSVIEW · PLACEHOLDER</text>
-  <text x="96" y="108" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#F5F7F4">Water texture</text>
-  <text x="96" y="142" font-family="system-ui, sans-serif" font-size="13" fill="#F5F7F4" opacity="0.75">1600×600 · replace with a real photo</text>
 </svg>

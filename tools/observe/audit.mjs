@@ -139,7 +139,29 @@ try {
       const loaded = cdp.once("Page.loadEventFired");
       await cdp.send("Page.navigate", { url: base + page });
       await loaded;
-      await sleep(600);
+      await sleep(400);
+      await cdp.send("Runtime.evaluate", {
+        expression:
+          "document.querySelectorAll('img[loading=lazy]').forEach((img) => { img.loading = 'eager'; });",
+      });
+      await cdp.send("Runtime.evaluate", {
+        expression: `new Promise((resolve) => {
+          let y = 0;
+          const step = () => {
+            y += 500;
+            window.scrollTo(0, y);
+            if (y < document.documentElement.scrollHeight) setTimeout(step, 60);
+            else setTimeout(() => { window.scrollTo(0, 0); resolve(true); }, 400);
+          };
+          step();
+        })`,
+        awaitPromise: true,
+      });
+      await sleep(400);
+      await cdp.send("Runtime.evaluate", {
+        expression:
+          "(() => { const style = document.createElement('style'); style.id = 'audit-unstick'; style.textContent = 'header { position: static !important; }'; document.head.append(style); })()",
+      });
 
       const metrics = await cdp.send("Runtime.evaluate", {
         expression:

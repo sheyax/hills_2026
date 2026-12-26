@@ -9,7 +9,4 @@
   <circle cx="780" cy="280" r="90" fill="#0B5B57" opacity="0.85"/>
   <path d="M0 620 C 250.0 540.0, 450.0 700.0, 700.0 590.0 S 900.0 560.0, 1000 600.0 L 1000 1000 L 0 1000 Z" fill="#E7DFCE" opacity="0.55"/>
   <path d="M0 740 C 200.0 690.0, 500.0 800.0, 750.0 720.0 S 920.0 700.0, 1000 740 L 1000 1000 L 0 1000 Z" fill="#FFC752" opacity="0.45"/>
-  <text x="60" y="120" font-family="system-ui, sans-serif" font-size="21" fill="#072B2F" opacity="0.85" letter-spacing="2">HILLSVIEW · PLACEHOLDER</text>
-  <text x="60" y="180" font-family="system-ui, sans-serif" font-size="35" font-weight="600" fill="#072B2F">Spa veranda</text>
-  <text x="60" y="236" font-family="system-ui, sans-serif" font-size="21" fill="#072B2F" opacity="0.75">1000×1000 · replace with a real photo</text>
 </svg>

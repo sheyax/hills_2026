@@ -9,7 +9,4 @@
   <circle cx="936" cy="224" r="72" fill="#FF6A4D" opacity="0.85"/>
   <path d="M0 496 C 300.0 432.0, 540.0 560.0, 840.0 472.0 S 1080.0 448.0, 1200 480.0 L 1200 800 L 0 800 Z" fill="#072B2F" opacity="0.55"/>
   <path d="M0 592 C 240.0 552.0, 600.0 640.0, 900.0 576.0 S 1104.0 560.0, 1200 592 L 1200 800 L 0 800 Z" fill="#0B5B57" opacity="0.45"/>
-  <text x="72" y="96" font-family="system-ui, sans-serif" font-size="17" fill="#F5F7F4" opacity="0.85" letter-spacing="2">HILLSVIEW · PLACEHOLDER</text>
-  <text x="72" y="144" font-family="system-ui, sans-serif" font-size="28" font-weight="600" fill="#F5F7F4">Cinema under stars</text>
-  <text x="72" y="189" font-family="system-ui, sans-serif" font-size="17" fill="#F5F7F4" opacity="0.75">1200×800 · replace with a real photo</text>
 </svg>

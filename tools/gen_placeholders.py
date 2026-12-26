@@ -79,8 +79,6 @@ IMAGES = [
 
 def svg(label, width, height, palette):
     start, end, accent, ink = PALETTES[palette]
-    font = max(round(min(width, height) * 0.035), 14)
-    small = max(round(font * 0.6), 10)
     wave_y = round(height * 0.62)
     wave_y2 = round(height * 0.74)
     sun_x = round(width * 0.78)
@@ -97,9 +95,6 @@ def svg(label, width, height, palette):
   <circle cx="{sun_x}" cy="{sun_y}" r="{sun_r}" fill="{accent}" opacity="0.85"/>
   <path d="M0 {wave_y} C {width*0.25} {wave_y - height*0.08}, {width*0.45} {wave_y + height*0.08}, {width*0.7} {wave_y - height*0.03} S {width*0.9} {wave_y - height*0.06}, {width} {wave_y - height*0.02} L {width} {height} L 0 {height} Z" fill="{start}" opacity="0.55"/>
   <path d="M0 {wave_y2} C {width*0.2} {wave_y2 - height*0.05}, {width*0.5} {wave_y2 + height*0.06}, {width*0.75} {wave_y2 - height*0.02} S {width*0.92} {wave_y2 - height*0.04}, {width} {wave_y2} L {width} {height} L 0 {height} Z" fill="{end}" opacity="0.45"/>
-  <text x="{round(width*0.06)}" y="{round(height*0.12)}" font-family="system-ui, sans-serif" font-size="{small}" fill="{ink}" opacity="0.85" letter-spacing="2">HILLSVIEW · PLACEHOLDER</text>
-  <text x="{round(width*0.06)}" y="{round(height*0.18)}" font-family="system-ui, sans-serif" font-size="{font}" font-weight="600" fill="{ink}">{label}</text>
-  <text x="{round(width*0.06)}" y="{round(height*0.18) + font + small}" font-family="system-ui, sans-serif" font-size="{small}" fill="{ink}" opacity="0.75">{width}×{height} · replace with a real photo</text>
 </svg>
 '''
 
