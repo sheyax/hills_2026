@@ -1,33 +1,47 @@
 ---
 import Base from "../layouts/Base.astro";
-import { privacySections } from "../content/policies";
 ---
 
 <Base
-  title="Privacy policy"
-  description="How the Hillsview Apartment demonstration site handles data: it does not collect or send anything."
+  title="Privacy"
+  description="How this Hillsview Apartment page handles data: it collects nothing and links to Instagram and Facebook."
 >
   <section class="section">
     <div class="container prose privacy">
       <p class="eyebrow">Privacy</p>
-      <h1>Privacy policy</h1>
+      <h1>Privacy</h1>
       <p class="lede">
-        This site is a demonstration. It does not collect personal data, set advertising cookies or
-        send anything you type anywhere.
+        This page provides information about Hillsview Apartment. It does not collect personal data.
       </p>
 
-      {
-        privacySections.map((section) => (
-          <section id={section.id}>
-            <h2>{section.title}</h2>
-            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-          </section>
-        ))
-      }
+      <h2>What this site does</h2>
+      <p>
+        There are no forms, no accounts and no payments on this site. Nothing you type anywhere on
+        the page is sent to a server, because there is nothing to type.
+      </p>
+
+      <h2>Cookies and analytics</h2>
+      <p>
+        This site sets no cookies and runs no analytics or advertising scripts. It loads its fonts
+        from its own files rather than from a third party.
+      </p>
+
+      <h2>External links</h2>
+      <p>
+        Enquiries are handled on Instagram and Facebook. Following those links takes you to Meta's
+        services, which have their own privacy policies and may collect data under them. This site
+        does not receive or store anything from those services.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this page can be sent through the Instagram or Facebook links on the
+        <a href="/contact/">contact page</a>.
+      </p>
 
       <div class="notice">
-        Before launch, replace this page with the operator's real policy, including lawful basis,
-        retention periods and contact details for data requests.
+        This page describes only what this website does. It is not a statement of the business's
+        policies for guests or bookings; those are handled in the enquiry conversation.
       </div>
     </div>
   </section>

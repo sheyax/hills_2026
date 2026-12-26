@@ -1,111 +1,94 @@
 #!/usr/bin/env python3
-"""Generate labelled SVG placeholders for the Hillsview site."""
+"""Generate neutral, non-claiming placeholders with a hillside city motif.
+
+No photographs, no water motifs. These are abstract fillers until approved
+photographs are supplied.
+"""
 
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "site" / "public" / "images" / "placeholders"
 
-PALETTES = {
-    "lagoon": ("#06363A", "#13897E", "#FFC752", "#F5F7F4"),
-    "tide": ("#0B5B57", "#7FC5B9", "#FF6A4D", "#072B2F"),
-    "sunset": ("#0B5B57", "#FF6A4D", "#FFC752", "#F5F7F4"),
-    "sand": ("#E7DFCE", "#FFC752", "#0B5B57", "#072B2F"),
-    "deep": ("#072B2F", "#0B5B57", "#FF6A4D", "#F5F7F4"),
-}
+PAPER = "#f1ece2"
+STONE = "#d8cdbd"
+SAGE = "#a9bfb2"
+FOREST = "#355446"
+DEEP = "#22332b"
+OCHRE = "#e4b65c"
+CLAY = "#b86a4a"
 
 IMAGES = [
-    # filename, label, width, height, palette
-    ("hero-lagoon", "Lagoon pool at golden hour", 1600, 1000, "lagoon"),
-    ("hero-arrival", "Arrival courtyard and palms", 1600, 1000, "deep"),
-    ("route-rooms", "Guest room with balcony", 1200, 900, "tide"),
-    ("route-experiences", "Beach activities at low tide", 1200, 900, "sunset"),
-    ("route-restaurant", "Restaurant terrace at dusk", 1200, 900, "sand"),
-    ("room-beachfront", "Beach-facing room", 1200, 900, "tide"),
-    ("room-beachfront-suite", "Beach-facing suite", 1200, 900, "lagoon"),
-    ("room-beach-family", "Family room with two beds", 1200, 900, "sand"),
-    ("room-connecting", "Connecting family room", 1200, 900, "tide"),
-    ("room-loft-apartment", "Two-bedroom apartment", 1200, 900, "deep"),
-    ("room-overwater-studio", "Overwater studio", 1200, 900, "lagoon"),
-    ("room-overwater-loft", "Overwater loft", 1200, 900, "deep"),
-    ("room-overwater-suite", "Overwater terrace suite", 1200, 900, "sunset"),
-    ("room-garden-studio", "Garden studio", 1200, 900, "sand"),
-    ("room-horizon-suite", "Horizon suite", 1200, 900, "tide"),
-    ("facility-lagoon-pool", "Lagoon pool", 900, 700, "lagoon"),
-    ("facility-games-room", "Games room", 900, 700, "deep"),
-    ("facility-kids", "Kids club and playground", 900, 700, "sunset"),
-    ("facility-restaurant", "Restaurant and bar", 900, 700, "sand"),
-    ("facility-cinema", "Open-air cinema", 900, 700, "deep"),
-    ("facility-firepit", "Beach firepit", 900, 700, "sunset"),
-    ("facility-spa", "Spa treatment room", 900, 700, "tide"),
-    ("facility-gym", "Gym", 900, 700, "deep"),
-    ("facility-conference", "Conference room", 900, 700, "sand"),
-    ("event-team-building", "Team building on the sand", 1200, 800, "sunset"),
-    ("event-celebrations", "Celebration dinner setup", 1200, 800, "sand"),
-    ("event-weddings", "Beach wedding aisle", 1200, 800, "tide"),
-    ("event-photo-shoots", "Golden hour photo shoot", 1200, 800, "sunset"),
-    ("offer-midweek", "Midweek lagoon escape", 1200, 800, "lagoon"),
-    ("offer-daypass", "Day pass cabana", 1200, 800, "sand"),
-    ("offer-retreat", "Two-night retreat", 1200, 800, "deep"),
-    ("gallery-01", "Drone view of the lagoon", 1200, 900, "lagoon"),
-    ("gallery-02", "Cabana at noon", 900, 1200, "sunset"),
-    ("gallery-03", "Breakfast on the deck", 1200, 800, "sand"),
-    ("gallery-04", "Pool ladder", 900, 1100, "tide"),
-    ("gallery-05", "Evening firepit", 1200, 800, "deep"),
-    ("gallery-06", "Spa veranda", 1000, 1000, "sand"),
-    ("gallery-07", "Board games shelf", 1200, 900, "tide"),
-    ("gallery-08", "Kids building sandcastles", 1200, 800, "sunset"),
-    ("gallery-09", "Cocktails at the bar", 900, 1200, "lagoon"),
-    ("gallery-10", "Cinema under stars", 1200, 800, "deep"),
-    ("gallery-11", "Kayaks on the shoreline", 1200, 900, "tide"),
-    ("gallery-12", "Terrace suite interior", 1000, 1000, "sand"),
-    ("day-pass", "Day pass poolside", 1600, 1000, "lagoon"),
-    ("experience-floating-breakfast", "Floating breakfast", 1200, 800, "sunset"),
-    ("experience-picnic", "Beachside picnic", 1200, 800, "sand"),
-    ("experience-dinner", "Romantic dinner", 1200, 800, "deep"),
-    ("experience-massage", "Massage cabana", 1200, 800, "tide"),
-    ("experience-horse", "Horse riding on the beach", 1200, 800, "sunset"),
-    ("experience-quad", "Quad bike trail", 1200, 800, "deep"),
-    ("experience-paint", "Paint and chill", 1200, 800, "sand"),
-    ("experience-kite", "Kite flying", 1200, 800, "lagoon"),
-    ("post-family", "Family day out at the lagoon", 1200, 800, "sunset"),
-    ("post-proposal", "Beach proposal setup", 1200, 800, "tide"),
-    ("post-packing", "What to pack for a lagoon weekend", 1200, 800, "sand"),
-    ("about-courtyard", "Courtyard at Hillsview", 1600, 1000, "deep"),
-    ("contact-terrace", "Front desk terrace", 1200, 800, "tide"),
-    ("texture-waves", "Water texture", 1600, 600, "lagoon"),
+    ("hero-katampe", 1600, 1000, "wide"),
+    ("rooms", 1200, 900, "room"),
+    ("location-katampe", 1600, 1000, "hill"),
+    ("contact", 1200, 800, "city"),
+    ("stay-enquiry", 1200, 800, "room"),
 ]
 
 
-def svg(label, width, height, palette):
-    start, end, accent, ink = PALETTES[palette]
-    wave_y = round(height * 0.62)
-    wave_y2 = round(height * 0.74)
-    sun_x = round(width * 0.78)
-    sun_y = round(height * 0.28)
-    sun_r = round(min(width, height) * 0.09)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Placeholder image: {label}">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{start}"/>
-      <stop offset="1" stop-color="{end}"/>
+def sky(width, height):
+    return f'''  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{PAPER}"/>
+      <stop offset="1" stop-color="{STONE}"/>
     </linearGradient>
   </defs>
-  <rect width="{width}" height="{height}" fill="url(#g)"/>
-  <circle cx="{sun_x}" cy="{sun_y}" r="{sun_r}" fill="{accent}" opacity="0.85"/>
-  <path d="M0 {wave_y} C {width*0.25} {wave_y - height*0.08}, {width*0.45} {wave_y + height*0.08}, {width*0.7} {wave_y - height*0.03} S {width*0.9} {wave_y - height*0.06}, {width} {wave_y - height*0.02} L {width} {height} L 0 {height} Z" fill="{start}" opacity="0.55"/>
-  <path d="M0 {wave_y2} C {width*0.2} {wave_y2 - height*0.05}, {width*0.5} {wave_y2 + height*0.06}, {width*0.75} {wave_y2 - height*0.02} S {width*0.92} {wave_y2 - height*0.04}, {width} {wave_y2} L {width} {height} L 0 {height} Z" fill="{end}" opacity="0.45"/>
+  <rect width="{width}" height="{height}" fill="url(#sky)"/>'''
+
+
+def hills(width, height):
+    y1 = round(height * 0.62)
+    y2 = round(height * 0.74)
+    y3 = round(height * 0.86)
+    return f'''  <path d="M0 {y1} L {round(width*0.22)} {round(height*0.42)} L {round(width*0.46)} {y1} L {round(width*0.68)} {round(height*0.36)} L {width} {y1} L {width} {height} L 0 {height} Z" fill="{SAGE}" opacity="0.85"/>
+  <path d="M0 {y2} L {round(width*0.3)} {round(height*0.5)} L {round(width*0.58)} {y2} L {round(width*0.82)} {round(height*0.46)} L {width} {y2} L {width} {height} L 0 {height} Z" fill="{FOREST}" opacity="0.9"/>
+  <path d="M0 {y3} L {round(width*0.36)} {round(height*0.68)} L {round(width*0.7)} {y3} L {width} {round(height*0.64)} L {width} {height} L 0 {height} Z" fill="{DEEP}"/>'''
+
+
+def buildings(width, height, variant):
+    base = round(height * 0.86)
+    if variant == "hill":
+        return (
+            f'  <rect x="{round(width*0.58)}" y="{round(height*0.5)}" '
+            f'width="{round(width*0.16)}" height="{round(height*0.24)}" fill="{STONE}" opacity="0.9"/>'
+        )
+    cols = 5 if variant == "city" else 4
+    start = 0.56 if variant == "wide" else 0.14
+    blocks = []
+    x = round(width * start)
+    for index in range(cols):
+        bw = round(width * (0.055 if variant == "wide" else 0.07))
+        bh = round(height * (0.1 + (index % 3) * 0.045))
+        blocks.append(
+            f'  <rect x="{x}" y="{base - bh}" width="{bw}" height="{bh}" fill="{STONE}"/>'
+            f'\n  <rect x="{x + round(bw*0.2)}" y="{base - bh + round(bh*0.2)}" '
+            f'width="{round(bw*0.6)}" height="{round(bh*0.12)}" fill="{DEEP}" opacity="0.25"/>'
+        )
+        x += bw + round(width * 0.035)
+    blocks.append(
+        f'  <rect x="{round(width*0.08)}" y="{base}" width="{round(width*0.84)}" '
+        f'height="{round(height*0.02)}" fill="{DEEP}" opacity="0.35"/>'
+    )
+    return "\n".join(blocks)
+
+
+def svg(width, height, variant):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">
+{sky(width, height)}
+{hills(width, height)}
+{buildings(width, height, variant)}
 </svg>
 '''
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, label, width, height, palette in IMAGES:
+    for name, width, height, variant in IMAGES:
         (OUT / f"{name}.svg").write_text(
-            svg(label, width, height, palette), encoding="utf-8"
+            svg(width, height, variant), encoding="utf-8"
         )
-    print(f"wrote {len(IMAGES)} placeholder SVGs to {OUT}")
+    print(f"wrote {len(IMAGES)} neutral placeholders to {OUT}")
 
 
 if __name__ == "__main__":

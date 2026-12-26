@@ -1,54 +1,47 @@
 ---
 import Base from "../../layouts/Base.astro";
-import RoomCard from "../../components/RoomCard.astro";
-import { rooms } from "../../content/rooms";
+import EnquiryLinks from "../../components/EnquiryLinks.astro";
+import { site } from "../../content/site";
 ---
 
 <Base
-  title="Rooms and suites"
-  description="Ten rooms and suites at Hillsview Apartment, from garden studios to an overwater terrace with a private plunge pool."
+  title="Rooms"
+  description={`Rooms at ${site.name} in ${site.area}. Room types, capacity and rates are answered by enquiry.`}
 >
   <section class="page-hero">
     <div class="page-hero__media">
       <img
-        src="/images/placeholders/route-rooms.svg"
-        alt="Placeholder image: guest room with a balcony"
+        src="/images/placeholders/rooms.svg"
+        alt="Placeholder graphic for Hillsview Apartment rooms"
         width="1200"
         height="900"
       />
     </div>
     <div class="container">
-      <p class="eyebrow">Rooms and suites</p>
-      <h1>Find the room that fits the trip</h1>
+      <p class="eyebrow">Rooms</p>
+      <h1>Ask about a room</h1>
       <p>
-        Ten rooms across four buildings. Every rate includes breakfast, pool and beach access, the
-        games room and Wi-Fi. Prices are shown per night in naira.
+        Hillsview Apartment is an apartment hotel in {site.area}, {site.setting}. Send a message with
+        your dates to ask about room types, capacity and rates.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="rule-label">All rooms</div>
-      <ul class="room-grid">
-        {
-          rooms.map((room) => (
-            <li>
-              <RoomCard room={room} headingLevel="h2" />
-            </li>
-          ))
-        }
-      </ul>
+      <EnquiryLinks
+        heading="Room enquiries"
+        lede="Messages about rooms, dates and rates are handled on Instagram and Facebook."
+      />
 
       <div class="rooms-note">
-        <h2>Not sure which room?</h2>
+        <h2>Before you enquire</h2>
         <p class="muted">
-          Tell us how many people are travelling and what you want the weekend to feel like. We will
-          suggest two or three rooms rather than the most expensive one.
+          Include your dates, the number of guests and anything you need to know about the apartment.
         </p>
         <div class="button-row">
-          <a class="button" href="/contact/">Ask the front desk</a>
-          <a class="button button--outline" href="/book/overnight/">Check dates</a>
+          <a class="button button--outline" href="/book/overnight/">Enquire about a stay</a>
+          <a class="button button--outline" href="/location/">Location</a>
         </div>
       </div>
     </div>
@@ -56,15 +49,6 @@ import { rooms } from "../../content/rooms";
 </Base>
 
 <style>
-  .room-grid {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: clamp(1rem, 2.5vw, 1.75rem);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .rooms-note {
     margin-top: clamp(2.5rem, 6vw, 4rem);
     padding: clamp(1.5rem, 4vw, 2.5rem);
@@ -75,17 +59,5 @@ import { rooms } from "../../content/rooms";
 
   .rooms-note h2 {
     font-size: var(--display-sm);
-  }
-
-  @media (max-width: 1000px) {
-    .room-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 640px) {
-    .room-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 </style>

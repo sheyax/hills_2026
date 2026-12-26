@@ -1,21 +1,21 @@
 :root {
-  --paper: #f5f7f4;
-  --paper-2: #eaf0ea;
+  --paper: #f6f4ef;
+  --paper-2: #ece7dc;
   --white: #ffffff;
-  --ink: #072b2f;
-  --ink-soft: #2c4a4c;
-  --ink-muted: #56706f;
-  --lagoon-900: #06363a;
-  --lagoon-700: #0b5b57;
-  --lagoon-500: #13897e;
-  --lagoon-300: #7fc5b9;
-  --sun: #ffc752;
-  --sun-deep: #f0a938;
-  --coral: #ff6a4d;
-  --sand: #e7dfce;
-  --line: rgba(7, 43, 47, 0.12);
-  --line-strong: rgba(7, 43, 47, 0.24);
-  --focus: #ffc752;
+  --ink: #1f2723;
+  --ink-soft: #3d4a44;
+  --ink-muted: #66716b;
+  --forest-900: #22332b;
+  --forest-700: #355446;
+  --forest-500: #4e7360;
+  --sage-300: #a9bfb2;
+  --ochre: #e4b65c;
+  --ochre-deep: #c99a3f;
+  --clay: #b86a4a;
+  --stone: #dcd3c4;
+  --line: rgba(31, 39, 35, 0.14);
+  --line-strong: rgba(31, 39, 35, 0.26);
+  --focus: #c99a3f;
 
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
@@ -41,8 +41,8 @@
   --radius-sm: 10px;
   --radius: 18px;
   --radius-lg: 28px;
-  --shadow-sm: 0 1px 2px rgba(7, 43, 47, 0.08);
-  --shadow: 0 24px 48px -32px rgba(7, 43, 47, 0.45);
+  --shadow-sm: 0 1px 2px rgba(31, 39, 35, 0.08);
+  --shadow: 0 24px 48px -32px rgba(31, 39, 35, 0.45);
 
   --container: 1200px;
   --gutter: clamp(1rem, 4vw, 2rem);

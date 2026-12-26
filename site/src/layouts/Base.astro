@@ -1,4 +1,5 @@
 ---
+import "@fontsource/bricolage-grotesque/latin-500.css";
 import "@fontsource/bricolage-grotesque/latin-600.css";
 import "@fontsource/bricolage-grotesque/latin-700.css";
 import "@fontsource/instrument-sans/latin-400.css";
@@ -8,8 +9,6 @@ import "../styles/tokens.css";
 import "../styles/base.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import BookNowDialog from "../components/BookNowDialog.astro";
-import MobileBookBar from "../components/MobileBookBar.astro";
 import { site } from "../content/site";
 
 interface Props {
@@ -28,7 +27,8 @@ const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#06363a" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#22332b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -38,29 +38,20 @@ const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
       <slot />
     </main>
     <Footer />
-    <BookNowDialog />
-    <MobileBookBar />
 
     <script>
-      const bindDialog = (dialogId: string, openSelector: string) => {
-        const dialog = document.getElementById(dialogId) as HTMLDialogElement | null;
-        if (!dialog) return;
-
-        document.querySelectorAll<HTMLElement>(openSelector).forEach((trigger) => {
-          trigger.addEventListener("click", () => dialog.showModal());
+      const navDialog = document.getElementById("site-nav") as HTMLDialogElement | null;
+      if (navDialog) {
+        document.querySelectorAll<HTMLElement>("[data-open-nav]").forEach((trigger) => {
+          trigger.addEventListener("click", () => navDialog.showModal());
         });
-
-        dialog.querySelectorAll<HTMLElement>("[data-close]").forEach((button) => {
-          button.addEventListener("click", () => dialog.close());
+        navDialog.querySelectorAll<HTMLElement>("[data-close]").forEach((button) => {
+          button.addEventListener("click", () => navDialog.close());
         });
-
-        dialog.addEventListener("click", (event) => {
-          if (event.target === dialog) dialog.close();
+        navDialog.addEventListener("click", (event) => {
+          if (event.target === navDialog) navDialog.close();
         });
-      };
-
-      bindDialog("book-dialog", "[data-open-book]");
-      bindDialog("site-nav", "[data-open-nav]");
+      }
     </script>
   </body>
 </html>

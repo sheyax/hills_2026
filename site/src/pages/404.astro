@@ -2,18 +2,19 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="Page not found" description="That page does not exist. Start again from the rooms, the day pass or the gallery.">
+<Base title="Page not found" description="That page does not exist. Start again from the home page, rooms or contact.">
   <section class="section not-found">
     <div class="container">
       <p class="eyebrow">404</p>
-      <h1>This path leads into the water</h1>
+      <h1>This page does not exist</h1>
       <p class="lede">
-        The page you asked for does not exist. The rooms, the day pass and the gallery are all still
-        where you left them.
+        The address you followed is not part of this site. The home page, rooms and contact pages are
+        all still there.
       </p>
       <div class="button-row">
-        <a class="button" href="/">Back to the homepage</a>
-        <a class="button button--outline" href="/rooms/">See the rooms</a>
+        <a class="button" href="/">Home</a>
+        <a class="button button--outline" href="/rooms/">Rooms</a>
+        <a class="button button--outline" href="/contact/">Contact</a>
       </div>
     </div>
   </section>
@@ -27,6 +28,6 @@ import Base from "../layouts/Base.astro";
   }
 
   .not-found h1 {
-    max-width: 18ch;
+    max-width: 20ch;
   }
 </style>

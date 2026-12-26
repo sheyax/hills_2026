@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import EnquiryLinks from "../../components/EnquiryLinks.astro";
+import { site } from "../../content/site";
+---
+
+<Base
+  title="Stay enquiry"
+  description={`Send an enquiry about staying at ${site.name} in ${site.area}.`}
+>
+  <section class="page-hero">
+    <div class="page-hero__media">
+      <img
+        src="/images/placeholders/stay-enquiry.svg"
+        alt="Placeholder graphic for Hillsview Apartment"
+        width="1200"
+        height="800"
+      />
+    </div>
+    <div class="container">
+      <p class="eyebrow">Stays</p>
+      <h1>Enquire about a stay</h1>
+      <p>
+        Send your dates and questions on Instagram or Facebook. This site does not take bookings or
+        payments.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <EnquiryLinks
+        heading="Send your dates"
+        lede="Include your arrival and departure dates, the number of guests and anything you need to know."
+      />
+
+      <div class="stay-note">
+        <h2>What to include</h2>
+        <ul>
+          <li>Your dates and how many guests are travelling.</li>
+          <li>Any questions about the apartment or the area.</li>
+          <li>A phone number or email where you prefer to be reached.</li>
+        </ul>
+        <div class="button-row">
+          <a class="button button--outline" href="/rooms/">Rooms</a>
+          <a class="button button--outline" href="/contact/">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stay-note {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .stay-note h2 {
+    font-size: var(--display-sm);
+  }
+
+  .stay-note ul {
+    padding-left: 1.2rem;
+    margin: 0 0 var(--space-5);
+    color: var(--ink-soft);
+  }
+
+  .stay-note li {
+    margin-bottom: 0.35rem;
+  }
+</style>

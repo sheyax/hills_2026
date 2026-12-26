@@ -77,13 +77,13 @@ p {
 }
 
 a {
-  color: var(--lagoon-700);
+  color: var(--forest-700);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--lagoon-500);
+  color: var(--forest-500);
 }
 
 :focus-visible {
@@ -93,7 +93,7 @@ a:hover {
 }
 
 ::selection {
-  background: var(--sun);
+  background: var(--ochre);
   color: var(--ink);
 }
 
@@ -102,7 +102,7 @@ a:hover {
   left: var(--space-4);
   top: -100px;
   z-index: 100;
-  background: var(--sun);
+  background: var(--ochre);
   color: var(--ink);
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-sm);
@@ -129,12 +129,12 @@ a:hover {
 }
 
 .section--dark {
-  background: var(--lagoon-900);
+  background: var(--forest-900);
   color: var(--paper);
 }
 
 .section--dark a {
-  color: var(--sun);
+  color: var(--ochre);
 }
 
 .section--paper {
@@ -161,7 +161,7 @@ a:hover {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--lagoon-700);
+  color: var(--forest-700);
   margin-bottom: var(--space-3);
 }
 
@@ -169,11 +169,11 @@ a:hover {
   content: "";
   width: 2.25rem;
   height: 2px;
-  background: var(--coral);
+  background: var(--clay);
 }
 
 .section--dark .eyebrow {
-  color: var(--sun);
+  color: var(--ochre);
 }
 
 .section--dark .lede {
@@ -203,7 +203,7 @@ a:hover {
   padding: 0.7rem 1.4rem;
   border-radius: 999px;
   border: 2px solid transparent;
-  background: var(--sun);
+  background: var(--ochre);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -218,7 +218,7 @@ a:hover {
 }
 
 .button:hover {
-  background: var(--sun-deep);
+  background: var(--ochre-deep);
   color: var(--ink);
   transform: translateY(-1px);
 }
@@ -541,7 +541,7 @@ dialog::backdrop {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--lagoon-700);
+  color: var(--forest-700);
 }
 
 .rule-label::after {
@@ -575,11 +575,11 @@ dialog::backdrop {
 }
 
 .prose a {
-  color: var(--lagoon-700);
+  color: var(--forest-700);
 }
 
 .notice {
-  border-left: 4px solid var(--coral);
+  border-left: 4px solid var(--clay);
   background: var(--white);
   padding: 1rem 1.25rem;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;

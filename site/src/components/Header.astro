@@ -19,7 +19,7 @@ const isActive = (href: string) =>
     </button>
 
     <a class="brand" href="/" aria-label={`${site.name} home`}>
-      <span class="brand__name">{site.shortName}</span>
+      <span class="brand__name">Hillsview</span>
       <span class="brand__sub">Apartment</span>
     </a>
 
@@ -37,9 +37,7 @@ const isActive = (href: string) =>
       </ul>
     </nav>
 
-    <button class="button button--small site-header__book" type="button" data-open-book>
-      Book now
-    </button>
+    <a class="button button--small site-header__enquire" href="/contact/">Enquire</a>
   </div>
 </header>
 
@@ -47,7 +45,7 @@ const isActive = (href: string) =>
   <div class="nav-dialog__panel">
     <div class="nav-dialog__top">
       <span class="brand brand--light">
-        <span class="brand__name">{site.shortName}</span>
+        <span class="brand__name">Hillsview</span>
         <span class="brand__sub">Apartment</span>
       </span>
       <button class="icon-button icon-button--light" type="button" data-close>
@@ -58,7 +56,6 @@ const isActive = (href: string) =>
 
     <nav aria-label="Site">
       <ul class="nav-dialog__list">
-        <li><a href="/">Home</a></li>
         {
           site.nav.map((link) => (
             <li>
@@ -66,20 +63,17 @@ const isActive = (href: string) =>
             </li>
           ))
         }
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
       </ul>
     </nav>
 
     <div class="nav-dialog__actions">
-      <a class="button" href={site.booking.overnight}>Book a stay</a>
-      <a class="button button--ghost" href={site.booking.dayPass}>Buy a day pass</a>
+      <a class="button" href="/contact/">Enquire</a>
     </div>
 
     <p class="nav-dialog__contact">
-      <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      <a href={site.social.instagram} rel="noopener noreferrer" target="_blank">Instagram</a>
       <span aria-hidden="true">·</span>
-      <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
+      <a href={site.social.facebook} rel="noopener noreferrer" target="_blank">Facebook</a>
     </p>
   </div>
 </dialog>
@@ -89,9 +83,9 @@ const isActive = (href: string) =>
     position: sticky;
     top: 0;
     z-index: 40;
-    background: var(--lagoon-900);
+    background: var(--forest-900);
     color: var(--paper);
-    border-bottom: 1px solid rgba(245, 247, 244, 0.12);
+    border-bottom: 1px solid rgba(246, 244, 239, 0.14);
   }
 
   .site-header__inner {
@@ -99,10 +93,6 @@ const isActive = (href: string) =>
     align-items: center;
     gap: var(--space-4);
     min-height: var(--header-h);
-  }
-
-  .site-header__menu {
-    display: none;
   }
 
   .brand {
@@ -125,13 +115,13 @@ const isActive = (href: string) =>
     font-size: 0.75rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--lagoon-300);
+    color: var(--sage-300);
   }
 
   .site-nav ul {
     display: flex;
     align-items: center;
-    gap: clamp(0.75rem, 1.6vw, 1.4rem);
+    gap: clamp(0.9rem, 2.4vw, 1.75rem);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -146,15 +136,19 @@ const isActive = (href: string) =>
   }
 
   .site-nav a:hover {
-    border-bottom-color: var(--sun);
+    border-bottom-color: var(--ochre);
   }
 
   .site-nav a[aria-current="page"] {
-    border-bottom-color: var(--coral);
+    border-bottom-color: var(--clay);
   }
 
-  .site-header__book {
+  .site-header__enquire {
     margin-left: var(--space-4);
+  }
+
+  .icon-button.site-header__menu {
+    display: none;
   }
 
   .icon-button {
@@ -164,7 +158,7 @@ const isActive = (href: string) =>
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
-    border: 1.5px solid rgba(245, 247, 244, 0.4);
+    border: 1.5px solid rgba(246, 244, 239, 0.4);
     background: transparent;
     color: inherit;
     cursor: pointer;
@@ -221,7 +215,7 @@ const isActive = (href: string) =>
   }
 
   .icon-button--light {
-    border-color: rgba(245, 247, 244, 0.4);
+    border-color: rgba(246, 244, 239, 0.4);
     color: var(--paper);
   }
 
@@ -230,12 +224,12 @@ const isActive = (href: string) =>
     width: 100%;
     height: 100%;
     margin: 0;
-    background: var(--lagoon-900);
+    background: var(--forest-900);
     color: var(--paper);
   }
 
   .nav-dialog::backdrop {
-    background: rgba(3, 20, 22, 0.7);
+    background: rgba(20, 28, 24, 0.7);
   }
 
   .nav-dialog__panel {
@@ -259,33 +253,31 @@ const isActive = (href: string) =>
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.15rem;
   }
 
   .nav-dialog__list a {
     display: block;
-    padding: 0.55rem 0;
+    padding: 0.6rem 0;
     color: var(--paper);
     text-decoration: none;
     font-family: var(--font-display);
     font-size: clamp(1.6rem, 6vw, 2.25rem);
     font-weight: 600;
     letter-spacing: -0.02em;
-    border-bottom: 1px solid rgba(245, 247, 244, 0.12);
+    border-bottom: 1px solid rgba(246, 244, 239, 0.14);
   }
 
   .nav-dialog__list a:hover {
-    color: var(--sun);
+    color: var(--ochre);
   }
 
   .nav-dialog__actions {
     display: grid;
-    gap: var(--space-3);
   }
 
   .nav-dialog__contact {
     margin: 0;
-    color: var(--lagoon-300);
+    color: var(--sage-300);
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -296,20 +288,21 @@ const isActive = (href: string) =>
     color: inherit;
   }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 900px) {
     .site-nav {
       display: none;
     }
 
-    .site-header__menu {
+    .icon-button.site-header__menu {
       display: inline-flex;
       order: -1;
     }
   }
 
   @media (max-width: 560px) {
-    .site-header__book {
-      display: none;
+    .site-header__enquire {
+      margin-left: var(--space-2);
+      padding-inline: 1rem;
     }
   }
 </style>

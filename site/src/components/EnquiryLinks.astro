@@ -1,0 +1,104 @@
+---
+import { site } from "../content/site";
+
+interface Props {
+  heading?: string;
+  lede?: string;
+}
+
+const {
+  heading = "Enquire",
+  lede = "Enquiries are handled on Instagram and Facebook.",
+} = Astro.props;
+---
+
+<section class="enquiry" aria-labelledby="enquiry-title">
+  <div class="enquiry__text">
+    <p class="eyebrow">Enquiries</p>
+    <h2 id="enquiry-title">{heading}</h2>
+    <p class="muted">{lede}</p>
+  </div>
+
+  <ul class="enquiry__links">
+    <li>
+      <a href={site.social.instagram} rel="noopener noreferrer" target="_blank">
+        <span class="enquiry__label">Instagram</span>
+        <span class="enquiry__handle">@hillsviewapartment</span>
+        <span class="enquiry__cta" aria-hidden="true">Open Instagram →</span>
+      </a>
+    </li>
+    <li>
+      <a href={site.social.facebook} rel="noopener noreferrer" target="_blank">
+        <span class="enquiry__label">Facebook</span>
+        <span class="enquiry__handle">Hillsview Apartment</span>
+        <span class="enquiry__cta" aria-hidden="true">Open Facebook →</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .enquiry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(1.5rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .enquiry h2 {
+    font-size: var(--display-sm);
+  }
+
+  .enquiry__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .enquiry__links a {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line-strong);
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color 150ms ease,
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .enquiry__links a:hover {
+    border-color: var(--forest-700);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+  }
+
+  .enquiry__label {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .enquiry__handle {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  .enquiry__cta {
+    margin-top: 0.35rem;
+    font-weight: 600;
+    color: var(--forest-700);
+  }
+
+  @media (max-width: 800px) {
+    .enquiry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

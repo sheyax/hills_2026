@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1ece2"/>
+      <stop offset="1" stop-color="#d8cdbd"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <path d="M0 496 L 264 336 L 552 496 L 816 288 L 1200 496 L 1200 800 L 0 800 Z" fill="#a9bfb2" opacity="0.85"/>
+  <path d="M0 592 L 360 400 L 696 592 L 984 368 L 1200 592 L 1200 800 L 0 800 Z" fill="#355446" opacity="0.9"/>
+  <path d="M0 688 L 432 544 L 840 688 L 1200 512 L 1200 800 L 0 800 Z" fill="#22332b"/>
+  <rect x="168" y="608" width="84" height="80" fill="#d8cdbd"/>
+  <rect x="185" y="624" width="50" height="10" fill="#22332b" opacity="0.25"/>
+  <rect x="294" y="572" width="84" height="116" fill="#d8cdbd"/>
+  <rect x="311" y="595" width="50" height="14" fill="#22332b" opacity="0.25"/>
+  <rect x="420" y="536" width="84" height="152" fill="#d8cdbd"/>
+  <rect x="437" y="566" width="50" height="18" fill="#22332b" opacity="0.25"/>
+  <rect x="546" y="608" width="84" height="80" fill="#d8cdbd"/>
+  <rect x="563" y="624" width="50" height="10" fill="#22332b" opacity="0.25"/>
+  <rect x="672" y="572" width="84" height="116" fill="#d8cdbd"/>
+  <rect x="689" y="595" width="50" height="14" fill="#22332b" opacity="0.25"/>
+  <rect x="96" y="688" width="1008" height="16" fill="#22332b" opacity="0.35"/>
+</svg>

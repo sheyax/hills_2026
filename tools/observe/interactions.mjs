@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Functional checks for dialogs, filters and the booking demo over CDP.
+// Functional checks for the facts-only site.
 // Usage: node tools/observe/interactions.mjs http://localhost:4321
 import { spawn } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -65,8 +65,7 @@ try {
       pending.set(callId, { resolve, reject });
       socket.send(JSON.stringify({ id: callId, method, params }));
     });
-  const once = (method) =>
-    new Promise((resolve) => events.set(method, resolve));
+  const once = (method) => new Promise((resolve) => events.set(method, resolve));
   const evaluate = async (expression) => {
     const response = await send("Runtime.evaluate", {
       expression,
@@ -93,7 +92,7 @@ try {
     const loaded = once("Page.loadEventFired");
     await send("Page.navigate", { url: base + url });
     await loaded;
-    await sleep(500);
+    await sleep(400);
   };
 
   await send("Page.enable");
@@ -101,114 +100,50 @@ try {
 
   await goto("/");
   let result = await evaluate(`(() => {
-    document.querySelector('[data-open-book]').click();
-    const dialog = document.querySelector('#book-dialog');
-    const opened = dialog.open;
-    dialog.querySelector('[data-close]').click();
-    return { opened, closed: !dialog.open };
-  })()`);
-  check("home: book dialog opens and closes", result.opened && result.closed, JSON.stringify(result));
-
-  result = await evaluate(`(() => {
-    document.querySelector('[data-open-nav]').click();
+    const trigger = document.querySelector('[data-open-nav]');
+    trigger.click();
     const dialog = document.querySelector('#site-nav');
     const opened = dialog.open;
     dialog.querySelector('[data-close]').click();
     return { opened, closed: !dialog.open };
   })()`);
-  check("home: nav dialog opens and closes", result.opened && result.closed, JSON.stringify(result));
+  check("home: mobile nav opens and closes", result.opened && result.closed, JSON.stringify(result));
 
-  await goto("/");
   result = await evaluate(`(() => {
-    document.querySelector('[data-type-filter="Overwater"]').click();
-    const items = [...document.querySelectorAll('[data-room-grid] li[data-type]')];
-    const visible = items.filter((item) => !item.hidden).length;
-    const count = document.querySelector('[data-room-count]').textContent.trim();
-    document.querySelector('[data-type-filter="all"]').click();
-    const allVisible = items.filter((item) => !item.hidden).length;
-    return { visible, count, allVisible, total: items.length };
+    const links = [...document.querySelectorAll('a[href*="instagram.com"], a[href*="facebook.com"]')];
+    const instagram = links.find((a) => a.href.includes('instagram.com'));
+    const facebook = links.find((a) => a.href.includes('facebook.com'));
+    return {
+      instagram: instagram ? instagram.href : null,
+      facebook: facebook ? facebook.href : null,
+      rel: instagram ? instagram.rel : null,
+      forms: document.querySelectorAll('form').length,
+    };
   })()`);
   check(
-    "rooms: type filter shows 3 overwater rooms and resets",
-    result.visible === 3 && result.count === "3" && result.allVisible === result.total,
+    "home: Instagram and Facebook enquiry links, no forms",
+    result.instagram === "https://www.instagram.com/hillsviewapartment/" &&
+      result.facebook === "https://www.facebook.com/hillsviewapartment/" &&
+      result.rel.includes("noopener") &&
+      result.forms === 0,
     JSON.stringify(result),
   );
+
+  await goto("/rooms/");
+  result = await evaluate(`(() => ({
+    forms: document.querySelectorAll('form').length,
+    inputs: document.querySelectorAll('input, select, textarea').length,
+    instagram: !!document.querySelector('a[href*="instagram.com"]'),
+  }))()`);
+  check("rooms: enquiry-only page", result.forms === 0 && result.inputs === 0 && result.instagram, JSON.stringify(result));
 
   await goto("/book/overnight/");
-  result = await evaluate(`(async () => {
-    const form = document.querySelector('[data-booking-form]');
-    form.requestSubmit();
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    const status = document.querySelector('[data-form-status]');
-    const statusShown = !status.hidden;
-    const invalid = form.querySelectorAll('[aria-invalid="true"]').length;
-    const today = new Date();
-    const start = new Date(today.getTime() + 86400000).toISOString().slice(0, 10);
-    const end = new Date(today.getTime() + 3 * 86400000).toISOString().slice(0, 10);
-    const set = (name, value) => { form.elements[name].value = value; };
-    set('checkIn', start); set('checkOut', end);
-    set('name', 'Test Guest'); set('email', 'test@example.com'); set('phone', '+2348000000000');
-    form.requestSubmit();
-    await new Promise((resolve) => setTimeout(resolve, 80));
-    const confirmation = document.querySelector('[data-booking-confirmation]');
-    const reference = document.querySelector('[data-confirmation-reference]').textContent;
-    return { statusShown, invalid, confirmed: !confirmation.hidden, reference };
-  })()`);
-  check(
-    "booking: validation then overnight confirmation",
-    result.statusShown && result.invalid > 0 && result.confirmed && /^HV-O-/.test(result.reference),
-    JSON.stringify(result),
-  );
-
-  await goto("/book/overnight/?room=overwater-studio");
-  result = await evaluate(`(() => {
-    const select = document.querySelector('#roomSlug');
-    return { value: select ? select.value : null };
-  })()`);
-  check("booking: room deep link preselects the room", result.value === "overwater-studio", JSON.stringify(result));
-
-  await goto("/book/day-pass/");
-  result = await evaluate(`(async () => {
-    const form = document.querySelector('[data-booking-form]');
-    const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-    form.elements['visitDate'].value = tomorrow;
-    form.elements['name'].value = 'Day Guest';
-    form.elements['email'].value = 'day@example.com';
-    form.elements['phone'].value = '+2348000000001';
-    form.requestSubmit();
-    await new Promise((resolve) => setTimeout(resolve, 80));
-    const confirmation = document.querySelector('[data-booking-confirmation]');
-    return { confirmed: !confirmation.hidden, reference: document.querySelector('[data-confirmation-reference]').textContent };
-  })()`);
-  check("booking: day pass confirmation", result.confirmed && /^HV-D-/.test(result.reference), JSON.stringify(result));
-
-  await goto("/gallery/");
-  result = await evaluate(`(async () => {
-    document.querySelector('[data-gallery-open]').click();
-    const dialog = document.querySelector('#gallery-dialog');
-    const opened = dialog.open;
-    const counter = document.querySelector('[data-gallery-count]').textContent;
-    document.querySelector('[data-gallery-next]').click();
-    const counter2 = document.querySelector('[data-gallery-count]').textContent;
-    dialog.close();
-    return { opened, counter, counter2 };
-  })()`);
-  check(
-    "gallery: lightbox opens and pages forward",
-    result.opened && result.counter === "1 / 12" && result.counter2 === "2 / 12",
-    JSON.stringify(result),
-  );
-
-  await goto("/", 1440);
-  result = await evaluate(`(() => {
-    const dialog = document.querySelector('#book-dialog');
-    dialog.showModal();
-    const button = dialog.querySelector('[data-close]');
-    const firstFocus = document.activeElement === button || dialog.contains(document.activeElement);
-    dialog.close();
-    return { firstFocus };
-  })()`);
-  check("dialog: focus moves inside the modal", result.firstFocus, JSON.stringify(result));
+  result = await evaluate(`(() => ({
+    forms: document.querySelectorAll('form').length,
+    instagram: !!document.querySelector('a[href*="instagram.com"]'),
+    facebook: !!document.querySelector('a[href*="facebook.com"]'),
+  }))()`);
+  check("booking: enquiry page without a form", result.forms === 0 && result.instagram && result.facebook, JSON.stringify(result));
 } catch (error) {
   failures += 1;
   console.log(`FAIL exception (${error && error.message ? error.message : String(error)})`);

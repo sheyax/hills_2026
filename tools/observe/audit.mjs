@@ -13,19 +13,8 @@ const port = 9333;
 const pages = [
   "/",
   "/rooms/",
-  "/rooms/beachfront-room/",
-  "/day-pass/",
   "/book/overnight/",
-  "/book/day-pass/",
-  "/experiences/",
-  "/menu/",
-  "/events/",
-  "/offers/",
-  "/gallery/",
-  "/blog/",
-  "/blog/packing-for-a-lagoon-weekend/",
-  "/about/",
-  "/about/house-rules/",
+  "/location/",
   "/contact/",
   "/privacy/",
 ];
@@ -211,4 +200,5 @@ try {
   chrome.kill();
   await sleep(500);
   await rm(profile, { recursive: true, force: true }).catch(() => undefined);
+  process.exit(0);
 }
