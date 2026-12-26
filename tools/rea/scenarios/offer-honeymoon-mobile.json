@@ -1,0 +1,247 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": true
+  },
+  "start_url": {
+    "url": "https://zibabeachresort.com/honeymoon-packages-beach-resort/"
+  },
+  "environment": {
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "device_scale_factor": 1
+    },
+    "locale": "en-US",
+    "timezone": "UTC",
+    "color_scheme": "light",
+    "reduced_motion": "reduce",
+    "service_workers": "block"
+  },
+  "actions": [
+    {
+      "step_id": "settle",
+      "action": "wait_for_timeout",
+      "duration_ms": 1500
+    },
+    {
+      "step_id": "scroll_01",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_01",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_02",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_02",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_03",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_03",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_04",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_04",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_05",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_05",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_06",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_06",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_07",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_07",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_08",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_08",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_09",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_09",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_10",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_10",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_11",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_11",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_12",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_12",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_13",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_13",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    },
+    {
+      "step_id": "scroll_14",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 8000
+    },
+    {
+      "step_id": "pause_14",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    }
+  ],
+  "capture": {
+    "after_each_step": [
+      "screenshot"
+    ],
+    "at_end": [
+      "url"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": true
+  },
+  "start_url": {
+    "url": "https://zibabeachresort.com/"
+  },
+  "environment": {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "device_scale_factor": 1
+    },
+    "locale": "en-US",
+    "timezone": "UTC",
+    "color_scheme": "light",
+    "reduced_motion": "reduce",
+    "service_workers": "block"
+  },
+  "actions": [
+    {
+      "step_id": "settle",
+      "action": "wait_for_timeout",
+      "duration_ms": 1200
+    },
+    {
+      "step_id": "open-nav",
+      "action": "click",
+      "locator": {
+        "kind": "css",
+        "selector": "header .original-nav a.elementor-icon"
+      },
+      "timeout_ms": 20000
+    },
+    {
+      "step_id": "nav-open",
+      "action": "wait_for_timeout",
+      "duration_ms": 1200
+    },
+    {
+      "step_id": "open-submenu",
+      "action": "click",
+      "locator": {
+        "kind": "css",
+        "selector": ":nth-match([data-elementor-type='popup'] a.has-submenu:visible, 3)"
+      },
+      "timeout_ms": 20000
+    },
+    {
+      "step_id": "submenu",
+      "action": "wait_for_timeout",
+      "duration_ms": 1200
+    }
+  ],
+  "capture": {
+    "after_each_step": [],
+    "at_end": [
+      "screenshot",
+      "dom",
+      "accessibility",
+      "url"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="/c/Users/VRATEC/Documents/DEVS/hillsview/tools/node24/node:$PATH"
+export http_proxy=http://127.0.0.1:29758
+export https_proxy=http://127.0.0.1:29758
+exec npx -y rea-agents@7.2.0 "$@"

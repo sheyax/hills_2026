@@ -1,0 +1,16 @@
+rea-main/
+tools/node24/
+node_modules/
+site/node_modules/
+site/dist/
+site/.astro/
+docs/captures/
+docs/site-captures/
+docs/teardown-evidence/
+npx-err.log
+docs-teardown-targets.json
+*.log
+.DS_Store
+
+.claude/settings.local.json
+docs/lighthouse/
