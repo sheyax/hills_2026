@@ -1,0 +1,32 @@
+name: Weekly content backup
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - name: Export the dataset
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+          SANITY_STUDIO_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID }}
+          SANITY_STUDIO_DATASET: production
+        run: |
+          mkdir -p ../backups
+          npx sanity datasets export production "../backups/content-$(date +%Y-%m-%d).tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-backup-${{ github.run_id }}
+          path: backups/
+          retention-days: 90
