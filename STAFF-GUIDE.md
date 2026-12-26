@@ -4,7 +4,7 @@ This guide is for the front desk and managers. You never need to touch code.
 
 ## Sign in
 
-1. Open the editor link your developer gave you (it ends in `sanity.studio`).
+1. Open **https://hillsview-apartment.sanity.studio/** in your browser.
 2. Choose **Continue with Google** or sign in with the email that was invited.
 3. If you were not invited, you cannot edit anything. Ask the owner to invite you.
 
